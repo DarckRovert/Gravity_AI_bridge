@@ -2,7 +2,7 @@
 
 - **Ruta Maestra:** `F:\Gravity_AI_bridge` (ver detalles completos en `AGENTS.md`).
 - **Arquitectura:** FastAPI + FastMCP + LiteLLM + React 19 (`kernel/`, `foundry/`, `plugins/`, `server/`, `frontend/`, `web/`, `skills/`, `tests/`, `mcp_server.py`).
-- **Motor Local Principal:** Lemonade Server (`http://127.0.0.1:13305`, Vulkan GPU) con perfiles `default`, `fast`, `vision` y `reasoning`, modelos propios en `data/custom_models/` (`extra_models_dir`), `Gemma-4-E4B-it-GGUF`, Embeddings (`nomic-embed-text-v2-moe-GGUF`), STT (`Whisper-Large-v3-Turbo`) y TTS (`kokoro-v1`).
+- **Motor Local Principal:** Lemonade Server (`http://127.0.0.1:13305`, Vulkan GPU) con `Gravity-Custom-4B-v1-IQ4_XS` para `default`/`fast` (`enable_thinking=False` automático en `gravity-custom`), `Gemma-4-E4B-it-GGUF` para `vision`, modelos propios en `data/custom_models/` (`extra_models_dir`), Embeddings (`nomic-embed-text-v2-moe-GGUF`), STT (`Whisper-Large-v3-Turbo`) y TTS (`kokoro-v1`).
 - **Puerto del Servidor:** `http://127.0.0.1:7860` (`.\gravity.bat` o `.\.venv\Scripts\python.exe bridge_server.py`).
 - **Servidor MCP:** `mcp_server.py` (`.\gravity.bat --mcp`) conectado en `~/.gemini/config/mcp_config.json` para integración externa con Antigravity IDE / VS Code.
 - **Exclusión activa:** El módulo `gameserver` (`plugins/gameserver_mcp.py`) queda deshabilitado y oculto por decisión del usuario.

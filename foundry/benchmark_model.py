@@ -64,6 +64,7 @@ async def run_benchmark(model: str, dry_run: bool = False) -> Dict[str, Any]:
     if not health.get("healthy"):
         return {"ok": False, "error": "Lemonade Server offline en 127.0.0.1:13305"}
 
+    disable_think = False if "gravity-custom" in model.lower() else None
     tools_ok = 0
     latencies: List[float] = []
     for prompt, expected_name, req_keys in TOOL_CASES:
@@ -77,6 +78,7 @@ async def run_benchmark(model: str, dry_run: bool = False) -> Dict[str, Any]:
             tools=IDE_TOOL_SCHEMAS,
             temperature=0.1,
             max_tokens=1024,
+            enable_thinking=disable_think,
         )
         latencies.append(round(time.perf_counter() - t0, 2))
         tcs = ((res.get("choices") or [{}])[0].get("message") or {}).get("tool_calls") or []
@@ -100,6 +102,7 @@ async def run_benchmark(model: str, dry_run: bool = False) -> Dict[str, Any]:
             model=model,
             temperature=0.0,
             max_tokens=2048,
+            enable_thinking=disable_think,
         )
         latencies.append(round(time.perf_counter() - t0, 2))
         txt = (((res.get("choices") or [{}])[0].get("message") or {}).get("content") or "").strip()

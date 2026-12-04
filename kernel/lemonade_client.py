@@ -155,6 +155,7 @@ class LemonadeClient:
         stream: bool = True,
         temperature: float = 0.6,
         max_tokens: Optional[int] = None,
+        enable_thinking: Optional[bool] = None,
     ) -> Dict[str, Any]:
         chosen = model or settings.default_model
         payload: Dict[str, Any] = {
@@ -168,6 +169,8 @@ class LemonadeClient:
         if tools:
             payload["tools"] = tools
             payload["tool_choice"] = "auto"
+        if enable_thinking is not None:
+            payload["chat_template_kwargs"] = {"enable_thinking": bool(enable_thinking)}
         return payload
 
     async def chat_stream(
@@ -177,6 +180,7 @@ class LemonadeClient:
         tools: Optional[List[Dict[str, Any]]] = None,
         temperature: float = 0.6,
         max_tokens: Optional[int] = None,
+        enable_thinking: Optional[bool] = None,
     ) -> AsyncGenerator[Dict[str, Any], None]:
         """
         Streams normalized chunks:
@@ -184,7 +188,9 @@ class LemonadeClient:
           {"type": "token_delta", "content": "..."}
           {"type": "tool_calls_complete", "tool_calls": [...], "content": "...", "reasoning": "..."}
         """
-        payload = self._build_chat_payload(messages, model, tools, stream=True, temperature=temperature, max_tokens=max_tokens)
+        payload = self._build_chat_payload(
+            messages, model, tools, stream=True, temperature=temperature, max_tokens=max_tokens, enable_thinking=enable_thinking
+        )
         accumulated_content: List[str] = []
         accumulated_reasoning: List[str] = []
         tool_calls_acc: Dict[int, Dict[str, Any]] = {}
@@ -251,8 +257,11 @@ class LemonadeClient:
         tools: Optional[List[Dict[str, Any]]] = None,
         temperature: float = 0.6,
         max_tokens: Optional[int] = None,
+        enable_thinking: Optional[bool] = None,
     ) -> Dict[str, Any]:
-        payload = self._build_chat_payload(messages, model, tools, stream=False, temperature=temperature, max_tokens=max_tokens)
+        payload = self._build_chat_payload(
+            messages, model, tools, stream=False, temperature=temperature, max_tokens=max_tokens, enable_thinking=enable_thinking
+        )
         async with httpx.AsyncClient(timeout=180.0) as client:
             r = await client.post(
                 f"{self.api_url}/chat/completions",

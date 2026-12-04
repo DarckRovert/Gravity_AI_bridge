@@ -14,7 +14,7 @@
 | **Experiencia IDE** | ~40 paneles aislados | **4 vistas integradas**: Workspace IDE (explorador + diffs + undo + chat SSE), Memory & Skills, Automations, Models & MCP |
 
 ### Pilares del Ecosistema Local
-1. **Hardware unificado AMD + Lemonade Server (`127.0.0.1:13305`)**: LLM (`Gemma-4-E4B-it-GGUF`, optimizado para Radeon 780M Vulkan `4 GB` VRAM / `32 GB` RAM), Visión, Embeddings (`nomic-embed-text-v2-moe-GGUF`), Whisper STT (`Whisper-Large-v3-Turbo`) y Kokoro TTS (`kokoro-v1`).
+1. **Hardware unificado AMD + Lemonade Server (`127.0.0.1:13305`)**: LLM por defecto **`Gravity-Custom-4B-v1-IQ4_XS`** (`2.42 GB`, entrenado desde `Qwen/Qwen3.5-4B` sobre Radeon 780M Vulkan `4 GB` VRAM / `32 GB` RAM con `enable_thinking=False` automático en `agent.py`/`lemonade_client.py`), Visión (`Gemma-4-E4B-it-GGUF`), Embeddings (`nomic-embed-text-v2-moe-GGUF`), Whisper STT (`Whisper-Large-v3-Turbo`) y Kokoro TTS (`kokoro-v1`).
 2. **Plugins FastMCP bajo demanda (`plugins/`)**: OBS WebSocket v5 (`obs_mcp.py`), Portal / RSS / Firecrawl / YouTube / Cloudflare R2 (`journalist_mcp.py`) y Estudio Visual / Video (`comfyui_mcp.py` para ComfyUI, Fooocus, V2V, Pollinations y FFmpeg). Consumen **0 RAM** cuando están apagados. *(Nota: `gameserver_mcp.py` permanece deshabilitado/excluido por configuración).*
 3. **Puente MCP Bidireccional (`mcp_server.py`)**: Permite a Antigravity IDE / VS Code descargar resumen AST + LLM de archivos, investigación web sintetizada, memoria híbrida y ejecución de plugins directamente a Lemonade.
 
@@ -67,10 +67,11 @@ F:\Gravity_AI_bridge\
 │   ├── scheduler.py          # APScheduler persistente en SQLite
 │   └── gateway.py            # Bot Telegram + Webhook Discord
 ├── foundry/                  # Gravity Model Foundry (fábrica de modelos propios ≤ 2.6 GB GGUF)
-│   ├── train_gravity_model.py    # Fine-tuning Unsloth FP16/BF16 LoRA + export GGUF/imatrix
+│   ├── train_gravity_model.py    # Fine-tuning local CPU o Unsloth FP16/BF16 LoRA + export GGUF (--no-mtp) + imatrix
+│   ├── build_multi_repo_dataset.py # Constructor multi-repo (gravity_v5 / gravity_v6: V&S, InfraGuard, RED, Sovereign-Guard)
 │   ├── Gravity_Model_Foundry.ipynb # Notebook listo para Google Colab T4 / Kaggle 2xT4
 │   ├── distill_dataset.py        # Destilación Teacher->Student validada por esquema JSON
-│   └── benchmark_model.py        # Benchmark real de tok/s, TTFT, tool-calling, reglas y visión
+│   └── benchmark_model.py        # Benchmark real de tok/s, TTFT, tool-calling, reglas y visión (con enable_thinking=False)
 ├── plugins/                  # Plugins FastMCP opcionales
 │   ├── obs_mcp.py            # OBS Studio WebSocket v5 + overlays
 │   ├── journalist_mcp.py     # Portal de noticias, RSS, Firecrawl/BS4, YouTube y R2

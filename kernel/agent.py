@@ -337,12 +337,14 @@ class GravityAgent:
                 turn_reasoning = ""
                 tool_calls: List[Dict[str, Any]] = []
 
+                use_thinking: Optional[bool] = False if "gravity-custom" in chosen_model.lower() else None
                 async for ev in model_router.stream_turn(
                     messages=history,
                     model=chosen_model,
                     tools=schemas,
                     temperature=temperature,
                     max_tokens=2048,
+                    enable_thinking=use_thinking,
                 ):
                     if cancel_ev.is_set():
                         memory.append_message(sid, "assistant", "[Ejecución cancelada por el usuario.]")

@@ -48,7 +48,7 @@ async def test_run_terminal_utf8_and_agent_malformed_tool_json_recovery(temp_wor
 
     calls = {"n": 0}
 
-    async def _fake_stream_turn(messages, model=None, tools=None, temperature=0.6, max_tokens=None, profile="default"):
+    async def _fake_stream_turn(messages, model=None, tools=None, temperature=0.6, max_tokens=None, profile="default", enable_thinking=None):
         calls["n"] += 1
         if calls["n"] == 1:
             yield {

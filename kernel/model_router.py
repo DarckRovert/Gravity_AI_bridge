@@ -60,6 +60,7 @@ class ModelRouter:
         temperature: float = 0.6,
         max_tokens: Optional[int] = None,
         profile: str = "default",
+        enable_thinking: Optional[bool] = None,
     ) -> AsyncGenerator[Dict[str, Any], None]:
         has_images = self.messages_have_images(messages)
         chosen = self.resolve_model(requested=model, profile=profile, has_images=has_images)
@@ -74,6 +75,7 @@ class ModelRouter:
                 tools=tools,
                 temperature=temperature,
                 max_tokens=max_tokens,
+                enable_thinking=enable_thinking,
             ):
                 yield ev
             return

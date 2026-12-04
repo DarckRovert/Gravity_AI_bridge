@@ -31,7 +31,12 @@ def _format_sample(example: Dict[str, Any], tokenizer: Any) -> Dict[str, str]:
     if tools:
         kwargs["tools"] = tools
     try:
-        text = tokenizer.apply_chat_template(msgs, **kwargs)
+        text = tokenizer.apply_chat_template(msgs, enable_thinking=False, **kwargs)
+    except TypeError:
+        try:
+            text = tokenizer.apply_chat_template(msgs, **kwargs)
+        except Exception:
+            text = "\n".join(f"<|{m.get('role', 'user')}|>\n{m.get('content', '')}" for m in msgs)
     except Exception:
         text = "\n".join(f"<|{m.get('role', 'user')}|>\n{m.get('content', '')}" for m in msgs)
     return {"text": text}
@@ -58,7 +63,7 @@ def _run_local_cpu_training(args: argparse.Namespace, hf_model: str, quant: str,
     )
     lora_cfg = LoraConfig(
         r=args.lora_r,
-        lora_alpha=args.lora_r,
+        lora_alpha=args.lora_r * 2,
         target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
         lora_dropout=0.0,
         bias="none",
