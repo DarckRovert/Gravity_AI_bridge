@@ -69,6 +69,7 @@ F:\Gravity_AI_bridge\
 ├── foundry/                  # Gravity Model Foundry (fábrica de modelos propios ≤ 2.6 GB GGUF)
 │   ├── train_gravity_model.py    # Fine-tuning local CPU o Unsloth FP16/BF16 LoRA + export GGUF (--no-mtp) + imatrix
 │   ├── build_multi_repo_dataset.py # Constructor multi-repo (gravity_v5 / gravity_v6: V&S, InfraGuard, RED, Sovereign-Guard)
+│   ├── seed_vs_memory.py         # Siembra idempotente de conocimiento V&S en memoria híbrida de workspace
 │   ├── Gravity_Model_Foundry.ipynb # Notebook listo para Google Colab T4 / Kaggle 2xT4
 │   ├── distill_dataset.py        # Destilación Teacher->Student validada por esquema JSON
 │   └── benchmark_model.py        # Benchmark real de tok/s, TTFT, tool-calling, reglas y visión (con enable_thinking=False)

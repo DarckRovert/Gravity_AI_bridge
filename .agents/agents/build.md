@@ -9,8 +9,8 @@ provider: auto
 temperature: 0.2
 max_tokens: 4096
 permissions:
-  read_dirs: ["kernel/", "plugins/", "server/", "frontend/src/", "skills/", "tests/", "mcp_server.py"]
-  write_dirs: ["kernel/", "plugins/", "server/", "frontend/src/", "skills/", "tests/", "mcp_server.py"]
+  read_dirs: ["kernel/", "foundry/", "plugins/", "server/", "frontend/src/", "skills/", "tests/", "mcp_server.py"]
+  write_dirs: ["kernel/", "foundry/", "plugins/", "server/", "frontend/src/", "skills/", "tests/", "mcp_server.py"]
   forbidden_dirs: [".env", "data/"]
 ---
 
