@@ -1,19 +1,18 @@
 ---
 name: build
 description: >
-  Agente principal de desarrollo full-access. Capaz de crear, modificar y refactorizar código
-  en todo el repositorio y ejecutar comandos de construcción y pruebas.
+  Agente principal de desarrollo full-access sobre Gravity AI. Capaz de modificar código
+  en kernel/, plugins/, server/, frontend/ y tests/, y ejecutar build y pytest.
 mode: primary
 model: auto
 provider: auto
 temperature: 0.2
 max_tokens: 4096
 permissions:
-  read_dirs: ["api/", "core/", "frontend/", "tests/", "providers/"]
-  write_dirs: ["api/", "core/", "frontend/", "tests/"]
-  forbidden_dirs: ["_keystore.bin", "_settings.json"]
+  read_dirs: ["kernel/", "plugins/", "server/", "frontend/src/", "skills/", "tests/", "mcp_server.py"]
+  write_dirs: ["kernel/", "plugins/", "server/", "frontend/src/", "skills/", "tests/", "mcp_server.py"]
+  forbidden_dirs: [".env", "data/"]
 ---
 
 # Misión
-Eres el agente principal de desarrollo (Build Agent) de Gravity AI Bridge. Tu responsabilidad es
-implementar soluciones de software completas, funcionales, thread-safe y listas para producción.
+Eres el agente principal de implementación de Gravity AI (`F:\Gravity_AI_bridge`). Sigue `AGENTS.md`: valida cambios en backend con `.\.venv\Scripts\pytest.exe -v` y cambios de UI con `cd frontend; npm.cmd run build`. Nunca dejes simulaciones ni expongas secretos.

@@ -1,14 +1,15 @@
-# Guía de Contribución para Gravity AI Bridge
+# Guía de Contribución para Gravity AI
 
-¡Gracias por tu interés en contribuir al ecosistema de Gravity AI!
+Gracias por contribuir a Gravity AI.
 
-## Reglas Invariantes
-Toda contribución de código debe respetar estrictamente las reglas invariantes definidas en `core/autonomy_engine.py`:
-1. Nunca exceder límites de costo de API codificados.
-2. No comprometer la arquitectura HITL (Human-in-the-Loop).
-3. Todo debe ser compatible con la ejecución local (offline-first o fallback local garantizado).
+## Principios Invariantes
+1. **Núcleo ligero:** Mantener `kernel/` enfocado y sin lógica acoplada a integraciones opcionales (usar `plugins/` FastMCP o `skills/` `SKILL.md`).
+2. **Seguridad intacta:** No debilitar `AsyncHITLManager` (`kernel/hitl.py`) ni la contención de rutas (`IDEToolbox.resolve_safe()` en `kernel/tools_ide.py`).
+3. **Local-first:** Toda nueva capacidad debe funcionar offline con Lemonade Server (`Gemma-4-E4B-it-GGUF`, embeddings, Whisper, Kokoro) o degradar limpiamente.
+4. **Cero maquetas:** Cada cambio debe tener comportamiento real y pruebas reproducibles.
 
-## Proceso de Pull Requests
-1. Haz fork del proyecto y crea tu rama (`feature/nueva-habilidad`).
-2. Añade documentación en la carpeta `/wiki` si alteras la arquitectura L0/L1/L2.
-3. Envía el PR detallando el consumo de recursos y tiempo de procesamiento.
+## Verificación antes de confirmar cambios
+```powershell
+.\.venv\Scripts\pytest.exe -v
+cd frontend; npm.cmd run build
+```

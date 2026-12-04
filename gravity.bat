@@ -1,94 +1,55 @@
 @echo off
+title Gravity AI — Agentic Workspace
 cd /d "%~dp0"
-setlocal enabledelayedexpansion
-
-REM ── Gravity AI Bridge V30.4 MYTHOS [Monolith Edition] - Comando Global ──────────────────────────────
-REM Uso:  gravity "pregunta"          → respuesta directa
-REM       gravity                     → modo interactivo
-REM       gravity --help              → ayuda rápida
-REM       gravity --install           → lanzar instalador TUI
-REM       gravity --start             → Iniciar TODO el ecosistema (Dashboard, Chat, Fooocus, Vision UI)
-REM       gravity --server            → Iniciar solo bridge server web
-REM       gravity --studio            → Iniciar solo Fooocus AI Vision UI
-REM       gravity --dashboard         → Abrir dashboard (http://localhost:7860)
-REM       gravity --landing           → Abrir Landing Page Oficial (http://localhost:7860/landing)
-REM       gravity --status            → estado de los motores de IA
-REM ────────────────────────────────────────────────────────────────────────────
 
 if "%~1"=="--help" (
     echo.
-    echo  GRAVITY AI BRIDGE V30.4 MYTHOS [Monolith Edition] - Ayuda Rápida
-    echo  ─────────────────────────────────────────
-    echo  gravity                  Modo interactivo (CLI)
-    echo  gravity "pregunta"       Respuesta directa rápida
-    echo  gravity --install        Instalador TUI premium
-    echo  gravity --start          Iniciar TODO el ecosistema (Recomendado)
-    echo  gravity --server         Iniciar solo Bridge Server backend
-    echo  gravity --studio         Iniciar motor completo de Vision UI
-    echo  gravity --dashboard      Abrir dashboard ^(http://localhost:7860^)
-    echo  gravity --landing        Abrir Landing Page Oficial ^(http://localhost:7860/landing^)
-    echo  gravity --status         Estado de los motores de IA
-    echo  gravity --version        Versión actual
+    echo  GRAVITY AI — Agentic Workspace
+    echo  -----------------------------------------
+    echo  gravity              Inicia Lemonade + Gravity Server + abre http://localhost:7860
+    echo  gravity --server     Inicia solo el servidor en http://localhost:7860
+    echo  gravity --dashboard  Abre http://localhost:7860 en el navegador
+    echo  gravity --status     Consulta estado de Lemonade y Gravity
+    echo  gravity --mcp        Inicia el servidor FastMCP stdio ^(para IDEs^)
+    echo  gravity --help       Muestra esta ayuda
     echo.
-    exit /b 0
-)
-
-if "%~1"=="--version" (
-    echo Gravity AI Bridge V30.4 MYTHOS [Monolith Edition]
-    echo https://github.com/DarckRovert/Gravity_AI_bridge
-    exit /b 0
-)
-
-if "%~1"=="--install" (
-    python "%~dp0INSTALAR.py"
-    exit /b 0
-)
-
-if "%~1"=="--start" goto DO_START
-if "%~1"=="start"   goto DO_START
-goto DO_RUNTIME
-
-:DO_START
-    start "" "%~dp0launchers\INICIAR_TODO.bat"
-    exit /b 0
-
-:DO_RUNTIME
-
-if "%~1"=="--server" (
-    start "Gravity Bridge Backend" cmd /k "python %~dp0bridge_server.py"
-    exit /b 0
-)
-
-if "%~1"=="--studio" (
-    start "Gravity Fooocus Studio" cmd /k "python %~dp0tools\fooocus_studio_ui.py"
     exit /b 0
 )
 
 if "%~1"=="--dashboard" (
-    start "" "http://localhost:7860"
-    exit /b 0
-)
-
-if "%~1"=="--landing" (
-    start "" "http://localhost:7860/landing"
+    start "" http://localhost:7860
     exit /b 0
 )
 
 if "%~1"=="--status" (
-    python "%~dp0ask_deepseek.py" "/providers"
+    powershell -NoProfile -Command "Write-Host '=== Lemonade ==='; try { Invoke-RestMethod http://127.0.0.1:13305/api/v1/health -TimeoutSec 2 | ConvertTo-Json -Compress } catch { 'OFFLINE' }; Write-Host '=== Gravity ==='; try { Invoke-RestMethod http://127.0.0.1:7860/api/health -TimeoutSec 2 | ConvertTo-Json -Compress } catch { 'OFFLINE' }"
     exit /b 0
 )
 
-REM ── Verificar Python ─────────────────────────────────────────────────────────
-python --version >nul 2>&1
-if %errorlevel% neq 0 (
-    echo.
-    echo  [ERROR] Python no encontrado. Descarga: https://www.python.org/downloads/
-    exit /b 1
+if "%~1"=="--mcp" (
+    "%~dp0.venv\Scripts\python.exe" "%~dp0mcp_server.py"
+    exit /b 0
 )
 
-REM ── Bootstrap Rich silencioso ─────────────────────────────────────────────────
-python -m pip install rich pyfiglet pyreadline3 -q --no-warn-script-location >nul 2>&1
+echo [Gravity AI] Verificando Lemonade Server ^(puerto 13305^)...
+powershell -NoProfile -Command "try { Invoke-RestMethod -Uri 'http://127.0.0.1:13305/api/v1/health' -TimeoutSec 2 | Out-Null; exit 0 } catch { exit 1 }"
+if errorlevel 1 (
+    echo [Gravity AI] Iniciando LemonadeServer.exe...
+    start "" /B "%LOCALAPPDATA%\lemonade_server\bin\LemonadeServer.exe"
+    timeout /t 4 /nobreak >nul
+)
 
-REM ── Lanzar Auditor ───────────────────────────────────────────────────────────
-python "%~dp0ask_deepseek.py" %*
+powershell -NoProfile -Command "try { Invoke-RestMethod -Uri 'http://127.0.0.1:7860/api/health' -TimeoutSec 1 | Out-Null; exit 0 } catch { exit 1 }"
+if not errorlevel 1 (
+    echo [Gravity AI] Gravity ya esta corriendo en http://localhost:7860
+    if not "%~1"=="--server" start "" http://localhost:7860
+    exit /b 0
+)
+
+if not "%~1"=="--server" (
+    start "" /B powershell -NoProfile -WindowStyle Hidden -Command "for($i=0;$i -lt 60;$i++){try{Invoke-RestMethod 'http://127.0.0.1:7860/api/health' -TimeoutSec 1 | Out-Null; Start-Process 'http://localhost:7860'; break}catch{Start-Sleep -Milliseconds 500}}"
+)
+
+echo [Gravity AI] Iniciando Gravity AI en http://localhost:7860 ...
+"%~dp0.venv\Scripts\python.exe" "%~dp0bridge_server.py"
+if errorlevel 1 pause

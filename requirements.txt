@@ -1,56 +1,21 @@
-# ── Gravity AI Bridge V16.0 PRO — Dependencias ───────────────────────────────
-
-# HTTP / Proveedores cloud
-httpx
-requests
-anthropic
-google-generativeai
-PyYAML>=6.0.2
-
-# Seguridad — cifrado de API keys con DPAPI en Windows (obligatorio)
-pywin32; sys_platform == 'win32'
-pymysql
-
-# RAG — Embeddings locales via ONNX (modelos en rag/models/)
-onnxruntime
-tokenizers
-numpy
-networkx
-scipy
-
-# Empaquetado Comercial (PyInstaller)
-pyinstaller
-pystray
-Pillow
-psutil
-prometheus_client
-moderngl
-
-# Video Studio — TTS offline (Windows SAPI) y Transcripción
-pyttsx3>=2.90
-faster-whisper>=1.0.0
-sounddevice>=0.4.6
-
-# Webscraping / MAI (Motor de Animacion Inteligente)
-websocket-client>=1.7.0
-
-# OBS Studio Control (Gravity OBS + Gravity Spark)
-obsws-python>=1.7.0
-
-# MCP (Model Context Protocol)
-mcp
-
-# Tests
-pytest
-pytest-mock
-
-# Opcional: instalar si tienes API key de Firecrawl
-# firecrawl-py
-
-# Motor de Inferencia Nativo
-llama-cpp-python>=0.2.79
-huggingface-hub>=0.23.0
-
-# Motor Infiltrador (Playwright Stealth)
-playwright>=1.40.0
-playwright-stealth>=1.0.6
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+httpx>=0.27.0
+pydantic>=2.9.0
+pydantic-settings>=2.5.0
+pyyaml>=6.0.2
+python-dotenv>=1.0.1
+python-multipart>=0.0.12
+pymupdf>=1.25.0
+pillow>=11.0.0
+fastmcp>=2.0.0
+litellm>=1.55.0
+apscheduler>=3.10.4
+beautifulsoup4>=4.12.3
+html2text>=2024.2.26
+websockets>=13.0
+boto3>=1.35.0
+youtube-transcript-api>=1.0.0
+yt-dlp>=2025.1.0
+pytest>=8.3.0
+pytest-asyncio>=0.24.0

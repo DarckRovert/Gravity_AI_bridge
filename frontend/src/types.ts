@@ -1,79 +1,68 @@
-export interface Message {
-  role: 'user' | 'system' | 'assistant';
-  content: string;
-}
+export type NavTab = 'workspace' | 'memory' | 'automations' | 'plugins';
+export type AgentMode = 'plan' | 'build' | 'auto';
 
-export interface HardwareStats {
-  cpu_percent: number;
-  ram_percent: number;
-  vram_mb?: number;
-}
-
-export interface CostStats {
-  session_tokens: number;
-  session_cost: number;
-  daily_cost: number;
-  currency: string;
-}
-
-export interface VideoStats {
-  pending_count: number;
-}
-
-export interface ProviderStatus {
+export interface Workspace {
+  id: string;
   name: string;
-  healthy: boolean;
-  models: number;
-  latency_ms: number;
-  category: 'local' | 'cloud';
+  root_path: string;
+  memory_db: string;
+  memory_md: string;
+  snapshots_dir: string;
+  sessions_db: string;
+  created_at: string;
 }
 
-export interface GravityContext {
-  active_model: string | null;
-  active_provider: string | null;
-  hardware: HardwareStats;
-  cost: CostStats;
-  video: VideoStats;
-  security_alerts: number;
-  providers?: ProviderStatus[];
+export interface SessionInfo {
+  id: string;
+  title: string;
+  mode: string;
+  model: string;
+  created_at: number;
+  updated_at: number;
 }
 
-export type PanelId = 
-  | 'jarvis'
-  | 'chat'
-  | 'home'
-  | 'vision'
-  | 'queue'
-  | 'video'
-  | 'imagelab'
-  | 'deploy'
-  | 'gameserver'
-  | 'multiagent'
-  | 'hardware'
-  | 'cost'
-  | 'watchdog'
-  | 'sessions'
-  | 'rag'
-  | 'mcp'
-  | 'tools'
-  | 'tools-pro'
-  | 'firecrawl'
-  | 'hitl'
-  | 'status'
-  | 'security'
-  | 'audit'
-  | 'agentshield'
-  | 'config'
-  | 'monetization'
-  | 'v2v'
-  | 'obs'
-  | 'bountyhunter'
-  | 'softwarefactory'
-  | 'infiltrator'
-  | 'tinka'
-  | 'youtubeanalyzer'
-  | 'autonomy'
-  | 'modelhub'
-  | 'memorystudio'
-  | 'journalist'
-  | 'tiktokradar';
+export interface FileSnapshot {
+  id: string;
+  session_id: string;
+  file_path: string;
+  existed: boolean;
+  diff: string;
+  undone: boolean;
+  created_at: number;
+}
+
+export interface ToolEvent {
+  id: string;
+  name: string;
+  arguments?: Record<string, any>;
+  result?: string;
+  diff?: string;
+  status: 'running' | 'done' | 'blocked';
+}
+
+export interface HITLRequest {
+  id: string;
+  tool: string;
+  arguments: Record<string, any>;
+  session_id: string;
+  preview_diff?: string | null;
+  status: 'pending' | 'approved' | 'rejected';
+}
+
+export interface ChatMessage {
+  id?: string;
+  role: 'user' | 'assistant' | 'system';
+  content: string;
+  reasoning?: string;
+  imageDataUrl?: string;
+  tools?: ToolEvent[];
+  hitlRequests?: HITLRequest[];
+}
+
+export interface LemonadeModel {
+  id: string;
+  downloaded?: boolean;
+  recipe?: string;
+  labels?: string[];
+  size?: number;
+}

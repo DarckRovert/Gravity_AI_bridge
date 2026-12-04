@@ -3,6 +3,7 @@ __pycache__/
 *$py.class
 .env
 .venv/
+.pytest_cache/
 env/
 venv/
 *.log
@@ -79,3 +80,8 @@ _periodista_state.json
 inputs/.bounty_*
 _entregables/
 
+
+# Gravity V2 runtime data & frontend dependencies
+data/
+frontend/node_modules/
+foundry/llama_convert/
