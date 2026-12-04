@@ -22,7 +22,12 @@ from fastmcp import FastMCP  # noqa: E402
 
 from kernel.agent import GravityAgent  # noqa: E402
 from kernel.config import WorkspaceConfig, settings, workspace_manager  # noqa: E402
-from kernel.doc_auditor import audit_document_rules, inspect_visual_file  # noqa: E402
+from kernel.doc_auditor import (  # noqa: E402
+    audit_document_rules,
+    inspect_docx_metadata_and_text,
+    inspect_pdf_metadata_and_text,
+    inspect_visual_file,
+)
 from kernel.file_history import FileHistoryManager  # noqa: E402
 from kernel.lemonade_client import lemonade_client  # noqa: E402
 from kernel.mcp_hub import mcp_hub  # noqa: E402
@@ -110,6 +115,7 @@ async def gravity_local_ask(
             model=chosen,
             temperature=float(temperature),
             max_tokens=max(256, min(int(max_tokens or 2000), 4096)),
+            enable_thinking=False if "gravity-custom" in chosen.lower() else None,
         )
         dt = round(time.perf_counter() - t0, 2)
         choice = res.get("choices", [{}])[0]
@@ -183,27 +189,76 @@ async def gravity_summarize_files(
     workspace_path: str = "",
     model: str = "",
 ) -> Dict[str, Any]:
-    """Pre-digiere archivos localmente (AST + Gemma-4) devolviendo un resumen compacto (ahorra tokens cloud y evita saturar la iGPU)."""
+    """Pre-digiere archivos localmente (texto limpio PDF/DOCX/AST + modelo local) con regla estricta anti-alucinación."""
     if not paths:
         return {"ok": False, "error": "paths debe incluir al menos un archivo relativo."}
     ws = _resolve_ws(workspace_path)
     box = IDEToolbox(ws)
     chunks: List[str] = []
     errors: List[str] = []
+    image_only_pages: Dict[str, List[int]] = {}
     raw_chars = 0
-    budget = 6000
+    selected_paths = paths[:8]
+    budget = 8000
+    per_file_budget = max(1200, min(4000, budget // max(1, len(selected_paths))))
 
-    for rel in paths[:8]:
+    for rel in selected_paths:
         try:
             abs_p = box.resolve_safe(rel)
             if not abs_p.is_file():
                 errors.append(f"No encontrado: {rel}")
                 continue
-            txt = abs_p.read_text(encoding="utf-8", errors="replace")
-            raw_chars += len(txt)
             rel_name = box.rel(abs_p)
-            digest = _compact_file_digest(rel_name, txt, max_chars=min(2000, max(600, budget // max(1, len(paths[:8])))))
-            if sum(len(c) for c in chunks) + len(digest) <= budget:
+            ext = abs_p.suffix.lower()
+
+            if ext == ".pdf":
+                meta = inspect_pdf_metadata_and_text(abs_p)
+                if not meta.get("ok"):
+                    errors.append(f"{rel_name}: {meta.get('error', 'error PDF')}")
+                    continue
+                page_blocks: List[str] = []
+                img_pages: List[int] = []
+                for pg in meta["pages"]:
+                    pno = int(pg["page"])
+                    ptxt = str(pg.get("text") or "").strip()
+                    if len(ptxt) < 50:
+                        img_pages.append(pno)
+                        page_blocks.append(
+                            f"[Página {pno}: PÁGINA EN IMAGEN / SIN TEXTO EXTRAÍBLE — usar gravity_inspect_pdf si se requieren datos visuales]"
+                        )
+                    else:
+                        page_blocks.append(f"[Página {pno}]\n{ptxt}")
+                if img_pages:
+                    image_only_pages[rel_name] = img_pages
+                txt = "\n\n".join(page_blocks)
+                raw_chars += len(txt)
+                if len(txt) > per_file_budget:
+                    digest = (
+                        f"=== {rel_name} (PDF {meta['page_count']} págs, truncado {per_file_budget}/{len(txt)} chars) ===\n"
+                        + txt[:per_file_budget]
+                    )
+                else:
+                    digest = f"=== {rel_name} (PDF {meta['page_count']} págs) ===\n{txt}"
+            elif ext == ".docx":
+                dmeta = inspect_docx_metadata_and_text(abs_p)
+                if not dmeta.get("ok"):
+                    errors.append(f"{rel_name}: {dmeta.get('error', 'error DOCX')}")
+                    continue
+                txt = str(dmeta.get("full_text") or "")
+                raw_chars += len(txt)
+                if len(txt) > per_file_budget:
+                    digest = (
+                        f"=== {rel_name} (DOCX, truncado {per_file_budget}/{len(txt)} chars) ===\n"
+                        + txt[:per_file_budget]
+                    )
+                else:
+                    digest = f"=== {rel_name} (DOCX) ===\n{txt}"
+            else:
+                txt = abs_p.read_text(encoding="utf-8", errors="replace")
+                raw_chars += len(txt)
+                digest = _compact_file_digest(rel_name, txt, max_chars=per_file_budget)
+
+            if sum(len(c) for c in chunks) + len(digest) <= budget + 500:
                 chunks.append(digest)
         except WorkspacePathError as e:
             errors.append(str(e))
@@ -213,12 +268,17 @@ async def gravity_summarize_files(
 
     joined = "\n\n".join(chunks)
     res = await gravity_local_ask(
-        prompt=f"Basado únicamente en este mapa de código, responde conciso: {question}",
+        prompt=f"Basado ÚNICAMENTE en el texto extraído de cada archivo, responde de forma concisa y separada por archivo: {question}",
         context=joined,
-        system="Eres un arquitecto de software. Haz un razonamiento breve y responde citando rutas y símbolos exactos sin inventar nada.",
+        system=(
+            "Eres un analista técnico y documental preciso. Responde ÚNICAMENTE con datos que aparezcan literalmente "
+            "en el texto extraído de cada archivo. Si un dato solicitado (RUC, dirección, contacto, monto, fecha, símbolo) "
+            "no aparece literalmente en el texto de un documento, responde '[NO CONSTA EN EL DOCUMENTO]' — "
+            "PROHIBIDO inventar, completar o copiar datos de otro archivo."
+        ),
         model=model,
         max_tokens=2000,
-        temperature=0.15,
+        temperature=0.1,
     )
     if not res.get("ok"):
         return res
@@ -228,6 +288,7 @@ async def gravity_summarize_files(
         "workspace": ws.root_path,
         "files_read": len(chunks),
         "skipped": errors,
+        "image_only_pages": image_only_pages,
         "model": res["model"],
         "elapsed_s": res["elapsed_s"],
         "raw_chars": raw_chars,
@@ -472,7 +533,7 @@ def gravity_audit_document(
     case_sensitive: bool = False,
     workspace_path: str = "",
 ) -> Dict[str, Any]:
-    """Audita de forma 100% determinista un PDF o texto: páginas exactas, formato A4/Letter, términos obligatorios/prohibidos y regex."""
+    """Audita de forma 100% determinista un PDF, DOCX o texto: páginas exactas, formato A4/Letter, tablas, metadatos, términos obligatorios/prohibidos y regex."""
     ws = _resolve_ws(workspace_path)
     try:
         abs_p = IDEToolbox(ws).resolve_safe(path)

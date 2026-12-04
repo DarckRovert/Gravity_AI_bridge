@@ -95,6 +95,87 @@ def inspect_pdf_metadata_and_text(abs_path: Path) -> Dict[str, Any]:
         doc.close()
 
 
+def inspect_docx_metadata_and_text(abs_path: Path) -> Dict[str, Any]:
+    """Extracts paragraphs, tables, headers/footers, and core_properties from a .docx file."""
+    if not abs_path.is_file():
+        return {"ok": False, "error": f"Archivo no encontrado: {abs_path.name}"}
+    try:
+        import docx  # python-docx
+    except ImportError as e:
+        return {"ok": False, "error": f"python-docx no está instalado: {e}"}
+
+    try:
+        document = docx.Document(str(abs_path))
+    except Exception as e:
+        return {"ok": False, "error": f"No se pudo abrir el DOCX: {e}"}
+
+    units: List[tuple[str, int, str]] = []
+    full_chunks: List[str] = []
+
+    p_idx = 0
+    for para in document.paragraphs:
+        txt = (para.text or "").strip()
+        if txt:
+            p_idx += 1
+            units.append(("paragraph", p_idx, txt))
+            full_chunks.append(txt)
+
+    t_idx = 0
+    for table in document.tables:
+        t_idx += 1
+        row_texts: List[str] = []
+        for row in table.rows:
+            cells = [re.sub(r"\s+", " ", (c.text or "")).strip() for c in row.cells]
+            line = " | ".join(c for c in cells if c)
+            if line:
+                row_texts.append(line)
+        if row_texts:
+            tbl_txt = "\n".join(row_texts)
+            units.append(("table", t_idx, tbl_txt))
+            full_chunks.append(tbl_txt)
+
+    for s_idx, section in enumerate(document.sections, start=1):
+        for hf_kind, hf in (("header", section.header), ("footer", section.footer)):
+            if hf is None:
+                continue
+            hf_parts = [(p.text or "").strip() for p in hf.paragraphs if (p.text or "").strip()]
+            for tbl in getattr(hf, "tables", []):
+                for row in tbl.rows:
+                    cells = [re.sub(r"\s+", " ", (c.text or "")).strip() for c in row.cells]
+                    line = " | ".join(c for c in cells if c)
+                    if line:
+                        hf_parts.append(line)
+            if hf_parts:
+                hf_txt = " | ".join(hf_parts)
+                units.append((hf_kind, s_idx, hf_txt))
+                full_chunks.append(f"[{hf_kind.upper()} S{s_idx}] {hf_txt}")
+
+    cp = document.core_properties
+    meta = {
+        "author": str(cp.author or "").strip(),
+        "title": str(cp.title or "").strip(),
+        "subject": str(cp.subject or "").strip(),
+        "comments": str(cp.comments or "").strip(),
+        "last_modified_by": str(cp.last_modified_by or "").strip(),
+    }
+    meta_lines = [f"{k}: {v}" for k, v in meta.items() if v]
+    if meta_lines:
+        meta_txt = " | ".join(meta_lines)
+        units.append(("metadata", 1, meta_txt))
+        full_chunks.insert(0, f"[METADATA] {meta_txt}")
+
+    return {
+        "ok": True,
+        "path": str(abs_path),
+        "units": units,
+        "full_text": "\n".join(full_chunks),
+        "metadata": meta,
+        "paragraph_count": p_idx,
+        "table_count": t_idx,
+        "section_count": len(document.sections),
+    }
+
+
 def _encode_pil_png_b64(img: Image.Image, max_width: int) -> tuple[str, int, int]:
     if img.mode not in ("RGB", "RGBA"):
         img = img.convert("RGB")
@@ -171,10 +252,13 @@ def audit_document_rules(
     if not abs_path.is_file():
         return {"ok": False, "error": f"Archivo no encontrado: {abs_path.name}"}
 
-    is_pdf = abs_path.suffix.lower() == ".pdf"
+    suffix = abs_path.suffix.lower()
+    is_pdf = suffix == ".pdf"
+    is_docx = suffix == ".docx"
     units: List[tuple[str, int, str]] = []  # (label, index, text)
     page_count: Optional[int] = None
     page_formats: List[Dict[str, Any]] = []
+    docx_meta: Optional[Dict[str, Any]] = None
     violations: List[Dict[str, Any]] = []
 
     if is_pdf:
@@ -209,6 +293,17 @@ def audit_document_rules(
                     "mismatched_pages": bad_fmt,
                     "message": f"{len(bad_fmt)} página(s) no coinciden con formato {exp_fmt}.",
                 })
+    elif is_docx:
+        dmeta = inspect_docx_metadata_and_text(abs_path)
+        if not dmeta.get("ok"):
+            return dmeta
+        units = list(dmeta["units"])
+        docx_meta = {
+            "metadata": dmeta["metadata"],
+            "paragraph_count": dmeta["paragraph_count"],
+            "table_count": dmeta["table_count"],
+            "section_count": dmeta["section_count"],
+        }
     else:
         raw_text = abs_path.read_text(encoding="utf-8", errors="replace")
         for idx, line in enumerate(raw_text.splitlines(), start=1):
@@ -304,10 +399,11 @@ def audit_document_rules(
                 "message": f"Patrón prohibido encontrado '{expr}' ({len(hits)} ocurrencia(s)).",
             })
 
-    return {
+    result: Dict[str, Any] = {
         "ok": True,
         "path": str(abs_path),
         "is_pdf": is_pdf,
+        "is_docx": is_docx,
         "passed": len(violations) == 0,
         "violation_count": len(violations),
         "violations": violations,
@@ -326,6 +422,9 @@ def audit_document_rules(
             "regex_forbidden_hits": regex_forb_hits,
         },
     }
+    if is_docx and docx_meta is not None:
+        result["details"]["docx"] = docx_meta
+    return result
 
 
 async def inspect_visual_file(
