@@ -50,7 +50,7 @@
                 <a href="#terminal-section" class="nav-link">Terminal Interactiva</a>
                 <a href="#arena" class="nav-link">Debate Arena</a>
                 <a href="#hitl-section" class="nav-link">Seguridad HITL</a>
-                <a href="#monetization" class="nav-link">Monetización</a>
+                <a href="#monetization" class="nav-link">Ahorro MCP</a>
                 <a href="#installer" class="nav-link docs-badge">Instalación</a>
             </nav>
             <div class="header-actions">
@@ -82,7 +82,7 @@
             <a href="#terminal-section" class="mobile-nav-link">Terminal Interactiva</a>
             <a href="#arena" class="mobile-nav-link">Debate Arena</a>
             <a href="#hitl-section" class="mobile-nav-link">Seguridad HITL</a>
-            <a href="#monetization" class="mobile-nav-link">Monetización</a>
+            <a href="#monetization" class="mobile-nav-link">Ahorro MCP</a>
             <a href="#installer" class="mobile-nav-link mobile-docs-badge">Instalación</a>
             <a href="http://127.0.0.1:7860" target="_blank" class="mobile-dashboard-btn">
                 <span>⚡ Abrir Dashboard React (:7860)</span>
@@ -174,35 +174,35 @@
                     
                     <!-- Command Quick Actions -->
                     <div class="command-suggestions">
-                        <h3>Comandos rápidos sugeridos</h3>
+                        <h3>Comandos y flujos reales sugeridos</h3>
                         <div class="suggestion-grid">
                             <button class="cmd-btn" data-command="gravity status" id="btn-cmd-status">
                                 <span class="cmd-name">gravity status</span>
-                                <span class="cmd-desc">Ver estado de hardware, VRAM y modelos activos</span>
+                                <span class="cmd-desc">Estado de Lemonade (:13305), VRAM y modelos activos</span>
                             </button>
-                            <button class="cmd-btn" data-command="gravity spawn coder" id="btn-cmd-spawn">
-                                <span class="cmd-name">gravity spawn coder</span>
-                                <span class="cmd-desc">Lanzar un subproceso de agente asíncrono</span>
+                            <button class="cmd-btn" data-command="foundry benchmark" id="btn-cmd-spawn">
+                                <span class="cmd-name">foundry benchmark</span>
+                                <span class="cmd-desc">Benchmark 5/5 tools, 3/3 reglas y tok/s en Vulkan</span>
                             </button>
-                            <button class="cmd-btn" data-command="gravity vote 'diseñar cola paralela'" id="btn-cmd-vote">
-                                <span class="cmd-name">gravity vote ...</span>
-                                <span class="cmd-desc">Debate paralelo con eliminación de &lt;think&gt;</span>
+                            <button class="cmd-btn" data-command="audit_document propuesta.docx" id="btn-cmd-vote">
+                                <span class="cmd-name">audit_document ...</span>
+                                <span class="cmd-desc">Auditoría determinista PDF/DOCX (tablas, metadatos, regex)</span>
                             </button>
-                            <button class="cmd-btn" data-command="gravity spark --color neon-violet" id="btn-cmd-spark">
-                                <span class="cmd-name">gravity spark ...</span>
-                                <span class="cmd-desc">Inyectar overlay HTML dinámico a OBS Studio</span>
+                            <button class="cmd-btn" data-command="summarize_files informe.pdf" id="btn-cmd-spark">
+                                <span class="cmd-name">summarize_files ...</span>
+                                <span class="cmd-desc">Extracción PDF limpia + detección de páginas en imagen</span>
                             </button>
-                            <button class="cmd-btn" data-command="gravity deploy" id="btn-cmd-deploy">
-                                <span class="cmd-name">gravity deploy</span>
-                                <span class="cmd-desc">Simular pipeline automatizado Netlify</span>
+                            <button class="cmd-btn" data-command="pytest -v" id="btn-cmd-deploy">
+                                <span class="cmd-name">pytest -v</span>
+                                <span class="cmd-desc">Suite completa de pruebas backend, MCP y Foundry</span>
                             </button>
-                            <button class="cmd-btn" data-command="gravity audit vector" id="btn-cmd-audit">
-                                <span class="cmd-name">gravity audit vector</span>
-                                <span class="cmd-desc">Escanear bloqueos Mutex y salud del Garbage Collector</span>
+                            <button class="cmd-btn" data-command="plugins list" id="btn-cmd-audit">
+                                <span class="cmd-name">plugins list</span>
+                                <span class="cmd-desc">Plugins FastMCP bajo demanda (0 RAM apagados)</span>
                             </button>
                             <button class="cmd-btn" data-command="help" id="btn-cmd-help">
                                 <span class="cmd-name">help</span>
-                                <span class="cmd-desc">Mostrar todos los comandos de la demo</span>
+                                <span class="cmd-desc">Mostrar todos los comandos disponibles</span>
                             </button>
                         </div>
                     </div>
@@ -469,28 +469,28 @@
                         </div>
                         
                         <div class="watchdog-logs">
-                            <h4>Logs del Engine Watchdog:</h4>
+                            <h4>Logs de Lemonade &amp; ModelRouter:</h4>
                             <div class="log-screen" id="watchdog-log-screen">
-                                <div class="log-line">[SYSTEM] Watchdog daemon initialized. Monitoring GPU frame buffer...</div>
-                                <div class="log-line">[INFO] Current VRAM usage within safe margins (35%). Lock status: UNLOCKED.</div>
+                                <div class="log-line">[SYSTEM] Lemonade Server (:13305, llamacpp:vulkan) inicializado en Radeon 780M.</div>
+                                <div class="log-line">[INFO] Gravity-Custom-4B-v1-IQ4_XS cargado (2.42 GB / 4.0 GB VRAM). enable_thinking=False.</div>
                             </div>
                         </div>
                     </div>
                     
                     <!-- Watchdog Interactive Control -->
                     <div class="watchdog-actions">
-                        <h3>Simular sobrecarga de VRAM</h3>
-                        <p>Interactúa con el monitor. Fuerza una sobrecarga de VRAM ejecutando un modelo secundario grande de 70B para ver cómo actúa el <b>Engine Watchdog</b> y activa el <b>Turbo KV</b>.</p>
+                        <h3>Simular enrutamiento de VRAM (4 GB iGPU)</h3>
+                        <p>Comprueba cómo <b>ModelRouter</b> y <b>Gravity-Custom-4B-v1-IQ4_XS</b> evitan desbordar los 4.0 GB dedicados de la Radeon 780M y mantienen respuestas directas sin agotar tokens en <code>&lt;think&gt;</code>.</p>
                         
                         <div class="action-buttons-group">
                             <button class="hardware-action-btn warning-btn" id="heavy-model-btn">
-                                <span>Cargar Modelo Llama-3-70B (Sobrecarga)</span>
+                                <span>Simular modelo 9B–14B (Excede 4 GB VRAM)</span>
                             </button>
                             <button class="hardware-action-btn success-btn" id="optimize-kv-btn" disabled>
-                                <span>Activar Turbo KV (Comprimir 4x)</span>
+                                <span>Enrutar a Gravity-Custom-4B-v1 (IQ4_XS)</span>
                             </button>
                             <button class="hardware-action-btn" id="reset-hardware-btn">
-                                <span>Restablecer Hardware</span>
+                                <span>Restablecer Telemetría</span>
                             </button>
                         </div>
                         
@@ -569,75 +569,75 @@
             </div>
         </section>
 
-        <!-- Autonomous Monetization Calculator -->
+        <!-- MCP Cloud Token Offload Calculator -->
         <section class="monetization-section" id="monetization">
             <div class="section-container">
                 <div class="section-header text-center">
-                    <span class="section-tag">Passive Revenue Engine</span>
-                    <h2 class="section-title">El Motor de la Abundancia Orgánica</h2>
-                    <p class="section-desc">Transmuta la temperatura de tu GPU en capital tangible. Gravity esculpe narrativas, orquesta el flujo visual y distribuye valor a nivel global en múltiples idiomas, inyectando CTAs sutiles y tejiendo ecosistemas virales mientras tú duermes.</p>
+                    <span class="section-tag">MCP Offload · Costo $0 Local</span>
+                    <h2 class="section-title">Calculadora de Ahorro de Tokens Cloud</h2>
+                    <p class="section-desc">El servidor MCP <code>gravity</code> (<code>mcp_server.py</code>) descarga la lectura de PDFs, DOCX, repositorios grandes y páginas web a <strong>Lemonade Server</strong> en tu PC antes de llegar al modelo cloud.</p>
                 </div>
                 
                 <div class="monetization-grid">
                     <!-- Projections Form -->
                     <div class="monetization-inputs">
-                        <h3>Simulador de Alcance de Contenido</h3>
-                        <p>Ajusta los parámetros para calcular la potencia de distribución masiva de tu Fábrica de Monetización Local.</p>
+                        <h3>Simulador de Offload Diario</h3>
+                        <p>Ajusta tu carga real de trabajo diario para estimar los tokens cloud ahorrados descargando pre-digestión a Lemonade.</p>
                         
                         <div class="calc-range-group">
-                            <label for="range-videos">Videos Automatizados por Día:</label>
+                            <label for="range-videos">PDFs / Módulos resumidos por día:</label>
                             <div class="range-value-row">
-                                <input type="range" id="range-videos" min="1" max="10" value="3">
-                                <span class="range-val" id="val-videos">3</span>
+                                <input type="range" id="range-videos" min="1" max="20" value="5">
+                                <span class="range-val" id="val-videos">5</span>
                             </div>
                         </div>
 
                         <div class="calc-range-group">
-                            <label for="range-languages">Idiomas Clonados (Language Cloner):</label>
+                            <label for="range-languages">Investigaciones web locales por día:</label>
                             <div class="range-value-row">
-                                <input type="range" id="range-languages" min="1" max="5" value="2">
-                                <span class="range-val" id="val-languages">2</span>
+                                <input type="range" id="range-languages" min="1" max="15" value="4">
+                                <span class="range-val" id="val-languages">4</span>
                             </div>
                         </div>
 
                         <div class="calc-range-group">
-                            <label for="range-channels">Canales de Distribución Activos:</label>
+                            <label for="range-channels">Perfil de tarifa API Cloud:</label>
                             <div class="range-value-row">
                                 <input type="range" id="range-channels" min="1" max="4" value="2">
-                                <span class="range-val" id="val-channels">2 (TikTok + YouTube)</span>
+                                <span class="range-val" id="val-channels">Estándar ($3 / 1M tokens)</span>
                             </div>
                         </div>
                         
                         <div class="monetization-features-list">
-                            <div class="m-feat"><span class="m-feat-icon">✓</span> Inyección dinámica de enlaces CPA por nicho</div>
-                            <div class="m-feat"><span class="m-feat-icon">✓</span> Hilos de X/LinkedIn autogenerados post-render</div>
-                            <div class="m-feat"><span class="m-feat-icon">✓</span> Audio multilingüe sincronizado con atempo</div>
+                            <div class="m-feat"><span class="m-feat-icon">✓</span> Extracción limpia PDF/DOCX con detección de páginas en imagen</div>
+                            <div class="m-feat"><span class="m-feat-icon">✓</span> Regla estricta anti-alucinación <code>[NO CONSTA EN EL DOCUMENTO]</code></div>
+                            <div class="m-feat"><span class="m-feat-icon">✓</span> 23 herramientas MCP disponibles en Antigravity IDE / VS Code</div>
                         </div>
                     </div>
                     
                     <!-- Projections Results Card -->
                     <div class="monetization-results">
                         <div class="results-glowing-card">
-                            <h4>Proyección Anual Estimada de Impacto Orgánico</h4>
+                            <h4>Impacto Mensual Estimado (30 días)</h4>
                             <div class="impact-metric-grid">
                                 <div class="impact-metric-box">
-                                    <span class="m-title">Videos Publicados / Año</span>
-                                    <span class="m-val" id="m-pub-videos">2,190</span>
+                                    <span class="m-title">Documentos / Mes</span>
+                                    <span class="m-val" id="m-pub-videos">150</span>
                                 </div>
                                 <div class="impact-metric-box">
-                                    <span class="m-title">Impacto en Hilos / Posts</span>
-                                    <span class="m-val" id="m-social-assets">4,380</span>
+                                    <span class="m-title">Consultas Web / Mes</span>
+                                    <span class="m-val" id="m-social-assets">120</span>
                                 </div>
                                 <div class="impact-metric-box">
-                                    <span class="m-title">Vistas Orgánicas Proyectadas</span>
-                                    <span class="m-val cyan-text" id="m-views">8.7M</span>
+                                    <span class="m-title">Tokens Cloud Ahorrados</span>
+                                    <span class="m-val cyan-text" id="m-views">6.9M</span>
                                 </div>
                                 <div class="impact-metric-box">
-                                    <span class="m-title">Ingresos CPA Estimados / Año</span>
-                                    <span class="m-val green-text" id="m-revenue">$17,520 USD</span>
+                                    <span class="m-title">Ahorro Estimado / Mes</span>
+                                    <span class="m-val green-text" id="m-revenue">$21 USD</span>
                                 </div>
                             </div>
-                            <p class="impact-disclaimer">Estimación conservadora basada en un CTR del 1.2% y un CPM de afiliados promedio de $2.00 USD. Sin pagar pautas publicitarias, 100% orgánico y renderizado localmente en tu hardware.</p>
+                            <p class="impact-disclaimer">Cálculo referencial asumiendo ~30k tokens crudos por PDF/módulo y ~20k tokens por investigación web pre-digeridos localmente en Lemonade Server a costo $0.00.</p>
                         </div>
                     </div>
                 </div>
@@ -650,7 +650,7 @@
                 <div class="section-header text-center">
                     <span class="section-tag">Despliegue e Inicio</span>
                     <h2 class="section-title">Instalación en 1-Clic para Desarrolladores</h2>
-                    <p class="section-desc">Monta tu orquestador local en segundos. Sin nubes complejas ni Kubernetes: un simple archivo de configuración YAML te da el control de todo el host.</p>
+                    <p class="section-desc">Monta tu orquestador local en segundos. Sin nubes complejas ni Kubernetes: un archivo <code>.env</code> y <code>.\gravity.bat</code> te dan el control completo de Lemonade y FastAPI.</p>
                 </div>
                 
                 <div class="installer-grid">
@@ -748,32 +748,32 @@
                         </div>
                     </div>
 
-                    <!-- Case 2: VTuber Engine -->
+                    <!-- Case 2: Deterministic Document Auditing & Vision -->
                     <div class="use-case-card uc-cyan" tabindex="0">
                         <div class="uc-glow"></div>
                         <div class="uc-header">
-                            <span class="uc-icon">🎭</span>
-                            <h3>Streaming VTuber Ultra-Realista</h3>
+                            <span class="uc-icon">📄</span>
+                            <h3>Auditoría Determinista PDF &amp; DOCX</h3>
                         </div>
-                        <p class="uc-desc">Controla un avatar digital con tus expresiones faciales a 30+ FPS en tiempo real utilizando la GPU local mediante DirectML, eliminando la latencia y los costos de nube.</p>
+                        <p class="uc-desc">Valida propuestas y contratos con <code>doc_auditor.py</code>: conteo exacto de páginas, formato A4/Letter, tablas, encabezados/pies y metadatos DOCX sin alucinaciones, más visión página por página.</p>
                         
                         <!-- Flow Diagram -->
                         <div class="flow-diagram">
-                            <span class="flow-node">Webcam</span>
+                            <span class="flow-node">PDF / DOCX</span>
                             <span class="flow-arrow">→</span>
-                            <span class="flow-node">FasterLivePortrait</span>
+                            <span class="flow-node">PyMuPDF / python-docx</span>
                             <span class="flow-arrow">→</span>
-                            <span class="flow-node">DirectML iGPU</span>
+                            <span class="flow-node">Reglas &amp; Regex</span>
                             <span class="flow-arrow">→</span>
-                            <span class="flow-node">Virtual Cam OBS</span>
+                            <span class="flow-node">0 Alucinaciones</span>
                         </div>
                         
                         <div class="uc-apps">
                             <strong>Aplicación Práctica:</strong>
                             <ul>
-                                <li>Streams de Twitch/YouTube con avatar privado</li>
-                                <li>Videoconferencias con identidad digital</li>
-                                <li>Animación facial en vivo integrada en OBS</li>
+                                <li>Auditoría de términos obligatorios y prohibidos en DOCX/PDF</li>
+                                <li>Detección de páginas escaneadas o en imagen (<code>&lt; 50</code> chars)</li>
+                                <li>Inspección visual de tablas y márgenes con <code>Gemma-4-E4B</code></li>
                             </ul>
                         </div>
                     </div>
@@ -854,12 +854,12 @@
                     <!-- Showcase Navigation Sidebar -->
                     <div class="showcase-sidebar">
                         <button class="showcase-nav-btn active" data-prompt="video-prompt" id="btn-showcase-video">
-                            <span class="uc-badge purple-badge">🎬 Video</span>
-                            <strong>gravity video crear</strong>
+                            <span class="uc-badge purple-badge">📑 MCP Offload</span>
+                            <strong>gravity_summarize_files</strong>
                         </button>
                         <button class="showcase-nav-btn" data-prompt="obs-prompt" id="btn-showcase-obs">
-                            <span class="uc-badge cyan-badge">📡 OBS Spark</span>
-                            <strong>gravity spark inject</strong>
+                            <span class="uc-badge cyan-badge">📄 DocAuditor</span>
+                            <strong>gravity_audit_document</strong>
                         </button>
                         <button class="showcase-nav-btn" data-prompt="wow-prompt" id="btn-showcase-wow">
                             <span class="uc-badge green-badge">⚒️ Foundry</span>
@@ -879,15 +879,12 @@
                         </div>
                         <div class="display-body" id="showcase-content">
                             <div class="showcase-block">
-                                <div class="terminal-line"><span class="terminal-prompt">gravity:~$</span> gravity video crear "Cyborg cyberpunk caminando bajo la lluvia de neón de Tokio" --duration 5s</div>
-                                <div class="terminal-line system-msg">[PIPELINE] Inicializando generador de video con consistencia visual inter-escena...</div>
-                                <div class="terminal-line system-msg">[COMPARE] ComfyUI LTX-Video Pipeline: Cargando modelos en GPU (Ryzen 780M DirectML)...</div>
-                                <div class="terminal-line success-msg">[COMPARE] Modelo cargado: ltx-video-2b-v0.9.5.safetensors (2.6 GB VRAM) - Latencia: 15ms</div>
-                                <div class="terminal-line system-msg">[COMPARE] Muestreo: 0% [                    ] 0/20 pasos...</div>
-                                <div class="terminal-line highlight">[COMPARE] Muestreo completado con éxito. Imagen inicial animada mediante Pillow...</div>
-                                <div class="terminal-line system-msg">[FFMPEG] Decompilando WebP animado en frames de imagen png temporales...</div>
-                                <div class="terminal-line system-msg">[FFMPEG] Renderizando video final MP4 con codec h264_amf...</div>
-                                <div class="terminal-line success-msg">[SUCCESS] Video generado con éxito en f:\Gravity_AI_bridge\_videos\scene_00_anim.mp4</div>
+                                <div class="terminal-line"><span class="terminal-prompt">gravity:~$</span> gravity_summarize_files(paths=["cliente.pdf"], question="Extrae RUC y dirección.")</div>
+                                <div class="terminal-line system-msg">[DOC-AUDITOR] Extrayendo texto limpio por páginas vía PyMuPDF (sin streams binarios)...</div>
+                                <div class="terminal-line warning-msg">[PAGE 1] &lt; 50 chars -&gt; marcada en image_only_pages: [1] (PÁGINA EN IMAGEN / SIN TEXTO EXTRAÍBLE)</div>
+                                <div class="terminal-line system-msg">[LEMONADE] Enviando digest limpio + regla anti-alucinación [NO CONSTA EN EL DOCUMENTO]...</div>
+                                <div class="terminal-line success-msg">[SUMMARY] RUC y dirección extraídos literalmente de la página 2 (0 alucinaciones).</div>
+                                <div class="terminal-line highlight">[METRICS] raw_chars limpio | enable_thinking=False | tokens_saved_est calculado</div>
                             </div>
                         </div>
                     </div>
@@ -967,11 +964,11 @@
                     <!-- FAQ Item 4 -->
                     <div class="faq-item" tabindex="0">
                         <div class="faq-question">
-                            <h3>¿Qué hardware necesito para ejecutar el pipeline de video y VTuber en vivo?</h3>
+                            <h3>¿Qué hardware necesito para ejecutar Gravity AI y los plugins FastMCP?</h3>
                             <span class="faq-arrow">▼</span>
                         </div>
                         <div class="faq-answer">
-                            <p>Gravity está diseñado para ser extremadamente eficiente. Para el pipeline de animación ComfyUI LTX-Video y el modelo en tiempo real de VTuber (Aletheia V2V), el sistema soporta GPU dedicadas (Nvidia RTX con CUDA) e integradas (iGPU AMD Radeon 780M/UMA con aceleración DirectML). El Watchdog monitorea en tiempo real la VRAM/RAM y aplica compresión de caché KV a Ollama para prevenir saturación térmica.</p>
+                            <p>El sistema está optimizado para ejecutarse cómodamente en un PC con <strong>AMD Ryzen 7 8700G + Radeon 780M Vulkan (4 GB VRAM dedicada + 32 GB RAM)</strong> mediante <strong>Lemonade Server</strong> (<code>127.0.0.1:13305</code>). <code>Gravity-Custom-4B-v1-IQ4_XS</code> ocupa solo <code>2.42 GB</code> en VRAM (~19.4–21.3 tok/s) y los plugins FastMCP (<code>obs_mcp.py</code>, <code>journalist_mcp.py</code>, <code>comfyui_mcp.py</code>) consumen <strong>0 RAM</strong> cuando están apagados.</p>
                         </div>
                     </div>
                 </div>
@@ -1002,11 +999,11 @@
                             </div>
                             <div class="benefit-row">
                                 <span class="benefit-bullet">✓</span>
-                                <p><strong>Financiamiento de Hardware (NPU / GPU):</strong> El soporte nos permite adquirir tarjetas gráficas dedicadas e integradas de última generación para optimizar y testear la compatibilidad DirectML, CUDA y ROCm en hosts locales.</p>
+                                <p><strong>Financiamiento de Hardware (NPU / GPU):</strong> El soporte ayuda a probar cuantizaciones GGUF, Vulkan y aceleración local en equipos reales sin depender de APIs cerradas.</p>
                             </div>
                             <div class="benefit-row">
                                 <span class="benefit-bullet">✓</span>
-                                <p><strong>Desarrollo de Módulos Core:</strong> Apoya el avance acelerado de pipelines complejos (consistencia visual avanzada de video, avatares VTuber Aletheia V2V en tiempo real y agentes autónomos de sistema).</p>
+                                <p><strong>Desarrollo de Módulos Core:</strong> Impulsa mejoras continuas en Gravity Model Foundry, auditoría determinista PDF/DOCX, puente FastMCP y plugins opcionales.</p>
                             </div>
                         </div>
 
@@ -1041,6 +1038,10 @@
                     <h4>Documentación</h4>
                     <a href="#installer">Instalación</a>
                     <a href="#features">Módulos</a>
+                    <a href="https://github.com/DarckRovert/Gravity_AI_bridge/blob/main/ARCHITECTURE.md" target="_blank">ARCHITECTURE.md</a>
+                    <a href="https://github.com/DarckRovert/Gravity_AI_bridge/blob/main/AGENTS.md" target="_blank">AGENTS.md</a>
+                    <a href="https://github.com/DarckRovert/Gravity_AI_bridge/blob/main/CONTRIBUTING.md" target="_blank">CONTRIBUTING.md</a>
+                    <a href="https://github.com/DarckRovert/Gravity_AI_bridge/blob/main/SECURITY.md" target="_blank">SECURITY.md</a>
                 </div>
             </div>
         </div>

@@ -242,16 +242,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
             if (cleanCmd === 'help') {
                 writeToTerminal([
-                    { text: 'Available commands on this demo:', type: 'system-msg' },
-                    { text: '  gravity status  - Check real-time engine, CPU, VRAM, and models latency' },
-                    { text: '  gravity spawn   - Instantiates a multi-session asynchronous worker (coder)' },
-                    { text: '  gravity vote    - Simulates parallel multi-agent voting debate' },
-                    { text: '  gravity graph   - Inspects NetworkX Knowledge Graph & PageRank centralities' },
-                    { text: '  gravity agents  - Discovers active declarative subagents (.agents/agents/*.md)' },
-                    { text: '  gravity spark   - Dynamically inject overlays HTML into OBS Studio' },
-                    { text: '  gravity deploy  - Simulates the packaging and deployment pipeline to Netlify' },
-                    { text: '  gravity audit vector - Escanear bloqueos Mutex y salud del Garbage Collector' },
-                    { text: '  clear           - Clears the console logs' }
+                    { text: 'Comandos y flujos reales de Gravity AI:', type: 'system-msg' },
+                    { text: '  gravity status          - Estado de Lemonade (:13305), VRAM y modelos activos' },
+                    { text: '  foundry benchmark       - Benchmark 5/5 tools, 3/3 reglas y tok/s en Vulkan' },
+                    { text: '  audit_document ...      - Auditoría determinista PDF/DOCX (tablas, metadatos, regex)' },
+                    { text: '  summarize_files ...     - Extracción PDF/DOCX limpia + image_only_pages' },
+                    { text: '  pytest -v               - Suite completa de pruebas backend, MCP y Foundry' },
+                    { text: '  plugins list            - Plugins FastMCP bajo demanda (0 RAM apagados)' },
+                    { text: '  clear                   - Limpia la consola' }
                 ]);
             } else if (cleanCmd === 'clear') {
                 // Clear all except background messages
@@ -262,81 +260,54 @@ document.addEventListener('DOMContentLoaded', () => {
                 termInput.focus();
             } else if (cleanCmd === 'gravity status') {
                 writeToTerminal([
-                    { text: '[SYSTEM STATUS] Running Diagnostic on LocalHost...', type: 'system-msg' },
-                    { text: '  Host CPU/iGPU: AMD Ryzen 7 8700G + Radeon 780M Vulkan (4 GB VRAM / 32 GB RAM) - OK', type: 'success-msg' },
+                    { text: '[SYSTEM STATUS] Diagnóstico de LocalHost...', type: 'system-msg' },
+                    { text: '  Host CPU/iGPU: AMD Ryzen 7 8700G + Radeon 780M Vulkan (4.0 GB VRAM / 32 GB RAM) - OK', type: 'success-msg' },
                     { text: '  Lemonade Server: http://127.0.0.1:13305 - CONNECTED', type: 'success-msg' },
                     { text: '  FastAPI + SPA: http://127.0.0.1:7860 - ONLINE', type: 'success-msg' },
                     { text: '  Memory Index: SQLite FTS5 + nomic-embed-text-v2-moe-GGUF - READY', type: 'success-msg' },
                     { text: '  Active Models: [Gravity-Custom-4B-v1-IQ4_XS (enable_thinking=False), Gemma-4-E4B-it-GGUF (Vision)]', type: 'highlight' },
-                    { text: '  Benchmarks: 5/5 tool-calling | 3/3 rules | 5/5 grounded | 21.3 tok/s', type: 'success-msg' },
-                    { text: '  Latency TTFT (Lemonade Vulkan): 0.24s', type: 'success-msg' }
+                    { text: '  Benchmarks: 5/5 tool-calling | 3/3 rules | 5/5 grounded | 19.4–21.3 tok/s', type: 'success-msg' },
+                    { text: '  TTFT (Lemonade Vulkan): 0.24s', type: 'success-msg' }
                 ]);
-            } else if (cleanCmd === 'gravity spawn' || cleanCmd.startsWith('gravity spawn')) {
+            } else if (cleanCmd.startsWith('foundry benchmark')) {
                 writeToTerminal([
-                    { text: '[SPAWNER] Spawning isolated agent session...', type: 'system-msg' },
-                    { text: '  Spawning worker type: Coder (CapacityWake invoked)...', type: 'system-msg' },
-                    { text: '  Worker allocated PID: 18452 (Isolated subprocess spawned)', type: 'highlight' },
-                    { text: '  State: SSE stream connection established at /v1/sessions/spawn/18452', type: 'success-msg' },
-                    { text: '  Logs: [Worker-18452] Listening for code-generation jobs.', type: 'success-msg' },
-                    { text: '[OK] Worker active. Subprocess ready. System load: STABLE.', type: 'success-msg' }
+                    { text: '[FOUNDRY] Ejecutando .\\.venv\\Scripts\\python.exe foundry\\benchmark_model.py...', type: 'system-msg' },
+                    { text: '  Model: Gravity-Custom-4B-v1-IQ4_XS (2.42 GB, chat_template_kwargs.enable_thinking=false)', type: 'highlight' },
+                    { text: '  tool_calling_accuracy: 5/5 PASSED', type: 'success-msg' },
+                    { text: '  rule_accuracy: 3/3 PASSED | grounded_field_check: 5/5 PASSED', type: 'success-msg' },
+                    { text: '  Throughput: 19.37 tok/s | TTFT: 0.245s | avg_latency: 3.23s', type: 'success-msg' },
+                    { text: '[OK] Reporte guardado en data/foundry_datasets/benchmarks/', type: 'success-msg' }
                 ]);
-            } else if (cleanCmd.startsWith('gravity vote')) {
+            } else if (cleanCmd.startsWith('audit_document')) {
                 writeToTerminal([
-                    { text: '[MULTIPLE-AGENT] Initializing parallel voting consensus debate...', type: 'system-msg' },
-                    { text: '  Prompt: "diseñar cola paralela"', type: 'system-msg' },
-                    { text: '  Consensus Agents: Gravity-Custom-4B-v1 (Coder), Gemma-4-E4B (Reasoner/Vision), DocAuditor (PDF/Rules)', type: 'highlight' },
-                    { text: '  [Agent-1 Gemma-4-E4B] Generating reasoning path...', type: 'system-msg' },
-                    { text: '  [enable_thinking=False] Direct content mode active for gravity-custom...', type: 'warning-msg' },
-                    { text: '  [Agent-2 Coder] Evaluating algorithmic efficiency... (No loops found)', type: 'system-msg' },
-                    { text: '  [Agent-3 Auditor] Security Audit: Thread-safe lock parameters validated.', type: 'success-msg' },
-                    { text: '  Debate Consensus: 100% agreement. Emitting finalized response.', type: 'success-msg' }
+                    { text: '[DOC-AUDITOR] Ejecutando audit_document_rules (100% determinista)...', type: 'system-msg' },
+                    { text: '  Formato detectado: .docx -> inspect_docx_metadata_and_text()', type: 'highlight' },
+                    { text: '  Extraídos: párrafos, tablas, headers/footers y core_properties (author, comments)', type: 'system-msg' },
+                    { text: '  required_missing_count: 0 | forbidden_found_count: 0 | regex_errors: 0', type: 'success-msg' },
+                    { text: '[PASSED] Auditoría determinista completada sin alucinaciones.', type: 'success-msg' }
                 ]);
-            } else if (cleanCmd.startsWith('gravity spark')) {
+            } else if (cleanCmd.startsWith('summarize_files')) {
                 writeToTerminal([
-                    { text: '[SPARK ENGINE] Connecting OBS WebSocket v5 on port 4455...', type: 'system-msg' },
-                    { text: '  OBS State: Connected. Current Scene: "Live Stream Coding".', type: 'success-msg' },
-                    { text: '  Generating overlay code in Hot Spark pipeline...', type: 'system-msg' },
-                    { text: '  CSS Variables injected: --neon-glow: #8b5cf6 (Neon Violet)', type: 'highlight' },
-                    { text: '  Injecting HTML structure directly into OBS Browser Source: "gravity-overlay"...', type: 'system-msg' },
-                    { text: '[SPARK SUCCESS] OBS overlay updated instantly without reload.', type: 'success-msg' }
+                    { text: '[MCP OFFLOAD] Ejecutando gravity_summarize_files en Lemonade local...', type: 'system-msg' },
+                    { text: '  PDF parser: inspect_pdf_metadata_and_text() vía PyMuPDF (descarta streams binarios)', type: 'system-msg' },
+                    { text: '  image_only_pages: {"informe.pdf": [1]} (< 50 chars -> marcada para gravity_inspect_pdf)', type: 'warning-msg' },
+                    { text: '  Anti-alucinación: activo ([NO CONSTA EN EL DOCUMENTO] si falta un dato)', type: 'highlight' },
+                    { text: '[SUCCESS] Resumen devuelto a costo $0.00 en tokens cloud.', type: 'success-msg' }
                 ]);
-            } else if (cleanCmd === 'gravity deploy') {
+            } else if (cleanCmd === 'pytest -v') {
                 writeToTerminal([
-                    { text: '[DEPLOY PIPELINE] Initializing packaging daemon...', type: 'system-msg' },
-                    { text: '  Scanning: f:\\Gravity_AI_bridge\\frontend\\src -> ../web/', type: 'system-msg' },
-                    { text: '  Verifying SPA bundle & pytest suite... 25 passed', type: 'success-msg' },
-                    { text: '  Invoking Netlify API deployment bridge...', type: 'system-msg' },
-                    { text: '  [Netlify] Uploading static assets stream... 100%', type: 'success-msg' },
-                    { text: '  [Netlify] Assigning dynamic subdomain... gravity-bridge.netlify.app', type: 'highlight' },
-                    { text: '  [Netlify] SSL/DNS propagation checks - OK', type: 'success-msg' },
-                    { text: '[SUCCESS] Landing page uploaded. Live URL: https://gravity-bridge.netlify.app', type: 'success-msg' }
+                    { text: '[PYTEST] Ejecutando .\\.venv\\Scripts\\pytest.exe -v...', type: 'system-msg' },
+                    { text: '  test_agent_hardening.py (5), test_doc_auditor.py (4), test_hitl_and_tools.py (4)', type: 'system-msg' },
+                    { text: '  test_mcp_plugins.py (4), test_memory.py (3), test_model_foundry.py (2), otros (5)', type: 'system-msg' },
+                    { text: '[OK] 27 passed cleanly. Zero skipped or relaxed assertions.', type: 'success-msg' }
                 ]);
-            } else if (cleanCmd === 'gravity graph') {
+            } else if (cleanCmd === 'plugins list') {
                 writeToTerminal([
-                    { text: '[STRATEGIC MEMORY] Inspecting in-memory Knowledge Graph (NetworkX)...', type: 'system-msg' },
-                    { text: '  Topology: 55 active nodes | 90 semantic edges', type: 'highlight' },
-                    { text: '  Centrality Algorithm: PageRank (damping 0.85, max_iter 100)', type: 'system-msg' },
-                    { text: '  Top Central Hubs: [system: 0.1804, success: 0.1702, tiktok: 0.0767, autonomy: 0.0265]', type: 'success-msg' },
-                    { text: '  Vector Storage: SQLite-VSS with cosine metric embeddings', type: 'success-msg' },
-                    { text: '[OK] Knowledge Graph fully synchronized with /v1/memory/graph endpoint.', type: 'success-msg' }
-                ]);
-            } else if (cleanCmd === 'gravity agents') {
-                writeToTerminal([
-                    { text: '[SUBAGENTS] Scanning declarative roles (.agents/agents/*.md)...', type: 'system-msg' },
-                    { text: '  Discovered: backend_specialist, frontend_specialist, qa_tester, build, plan', type: 'highlight' },
-                    { text: '  Protocol: Shared Contract Protocol (Zero-Collision File Ownership)', type: 'system-msg' },
-                    { text: '  Orchestration: Parallel Async Worker Threads (TTL 3600s Auto-Prune)', type: 'success-msg' },
-                    { text: '  UI State: Real-time Activity Folding connected at /v1/agents/status', type: 'success-msg' },
-                    { text: '[OK] Multi-agent fan-out daemon online and ready for dispatch.', type: 'success-msg' }
-                ]);
-            } else if (cleanCmd === 'gravity audit vector') {
-                writeToTerminal([
-                    { text: '[SECURITY AUDIT] Escaneando vectores de vulnerabilidad de Ring 0...', type: 'system-msg' },
-                    { text: '  [Vector 1] Concurrencia JSON: OS Mutex Locking ACTIVADO (msvcrt.LK_NBLCK)', type: 'success-msg' },
-                    { text: '  [Vector 2] Resiliencia de Red: Fallback Pollinations -> SVG Activo', type: 'success-msg' },
-                    { text: '  [Vector 3] Fugas de Memoria: Watchdog GC Sweep 100% Funcional', type: 'success-msg' },
-                    { text: '  [Vector 4] Prompt Injection: Regex Sanitizer [REDACTED] Activo', type: 'success-msg' },
-                    { text: '[SUCCESS] 0 Amenazas encontradas. Sistema Blindado Nivel Militar.', type: 'highlight' }
+                    { text: '[FASTMCP HUB] Listando plugins bajo demanda (0 RAM cuando están apagados)...', type: 'system-msg' },
+                    { text: '  obs_mcp.py        - OBS Studio WebSocket v5 + overlays', type: 'highlight' },
+                    { text: '  journalist_mcp.py - Portal, RSS, Firecrawl/BS4, YouTube OAuth y Cloudflare R2', type: 'highlight' },
+                    { text: '  comfyui_mcp.py    - ComfyUI, Fooocus, Pollinations, V2V y FFmpeg', type: 'highlight' },
+                    { text: '  (gameserver_mcp.py permanece deshabilitado/excluido por configuración)', type: 'warning-msg' }
                 ]);
             } else {
                 writeToTerminal([
@@ -853,60 +824,55 @@ El análisis es impecable. Un error clásico en sistemas embebidos es usar semá
 
     if (heavyModelBtn) {
         heavyModelBtn.addEventListener('click', () => {
-            // Simular sobrecarga
-            vramVal.textContent = '11.3 GB / 12 GB';
-            vramBar.style.width = '94%';
+            // Simular desbordamiento en iGPU 4 GB con modelo 9B-14B
+            vramVal.textContent = '3.95 GB / 4.0 GB';
+            vramBar.style.width = '98%';
             vramBar.className = 'progress-bar red';
             
-            ramVal.textContent = '28.4 GB / 32 GB';
-            ramBar.style.width = '88%';
+            ramVal.textContent = '26.8 GB / 32 GB';
+            ramBar.style.width = '84%';
             ramBar.className = 'progress-bar orange';
 
-            tempVal.textContent = '84°C';
-            tempBar.style.width = '84%';
+            tempVal.textContent = '79°C';
+            tempBar.style.width = '79%';
             tempBar.className = 'progress-bar red';
 
-            addWatchdogLog('WARNING: VRAM consumption exceeded critical threshold (94.1% > 85.0%).');
-            addWatchdogLog('WATCHDOG ACTION: Allocating lock state: LOCKED.');
-            addWatchdogLog('WATCHDOG ACTION: Lemonade Vulkan requests queued to prevent OOM.');
+            addWatchdogLog('WARNING: Modelo 9B-14B excede 4.0 GB VRAM dedicada (98% -> fallback RAM compartida).');
+            addWatchdogLog('ROUTER: Sugerido enrutar a Gravity-Custom-4B-v1-IQ4_XS (2.42 GB).');
 
             hardwareAlert.className = 'alert-box alarm';
-            hardwareAlertText.innerHTML = '<strong>ALERTA CRÍTICA:</strong> VRAM saturada. Watchdog bloqueando peticiones. Activa <strong>Turbo KV</strong>.';
+            hardwareAlertText.innerHTML = '<strong>ALERTA VRAM (4 GB iGPU):</strong> Un modelo 9B–14B desborda la Radeon 780M. Enruta a <strong>Gravity-Custom-4B-v1 (IQ4_XS)</strong>.';
             
             heavyModelBtn.disabled = true;
             optimizeKvBtn.disabled = false;
         });
 
         optimizeKvBtn.addEventListener('click', () => {
-            // Simular optimización Turbo KV
-            vramVal.textContent = '4.8 GB / 12 GB';
-            vramBar.style.width = '40%';
+            vramVal.textContent = '2.42 GB / 4.0 GB';
+            vramBar.style.width = '60%';
             vramBar.className = 'progress-bar purple';
 
-            ramVal.textContent = '18.1 GB / 32 GB';
-            ramBar.style.width = '56%';
+            ramVal.textContent = '14.5 GB / 32 GB';
+            ramBar.style.width = '45%';
             ramBar.className = 'progress-bar blue';
 
-            tempVal.textContent = '62°C';
-            tempBar.style.width = '62%';
+            tempVal.textContent = '59°C';
+            tempBar.style.width = '59%';
             tempBar.className = 'progress-bar orange';
 
-            addWatchdogLog('USER INPUT: KV-Cache optimization & IQ4_XS routing active.');
-            addWatchdogLog('ENGINE: Loading Gravity-Custom-4B-v1-IQ4_XS (2.42 GB VRAM).');
-            addWatchdogLog('ENGINE: Setting chat_template_kwargs.enable_thinking = false.');
-            addWatchdogLog('LEMONADE: Immutable system prompt KV-cache warmed... Done.');
-            addWatchdogLog('WATCHDOG SUCCESS: VRAM stabilized within 4.0 GB dedicated Radeon 780M.');
+            addWatchdogLog('ROUTER: Cambiando perfil a Gravity-Custom-4B-v1-IQ4_XS (2.42 GB VRAM).');
+            addWatchdogLog('ENGINE: chat_template_kwargs.enable_thinking = false aplicado.');
+            addWatchdogLog('LEMONADE: KV-cache inmutable caliente en Radeon 780M Vulkan (~20 tok/s).');
 
             hardwareAlert.className = 'alert-box';
-            hardwareAlertText.innerHTML = '<strong>SISTEMA OPTIMIZADO:</strong> Turbo KV activo. Cache comprimido 4x. Inferencia local veloz.';
+            hardwareAlertText.innerHTML = '<strong>ENRUTADO ÓPTIMO:</strong> <code>Gravity-Custom-4B-v1-IQ4_XS</code> cabe íntegro en 4 GB VRAM a ~19.4–21.3 tok/s.';
             
             optimizeKvBtn.disabled = true;
         });
 
         resetHardwareBtn.addEventListener('click', () => {
-            // Restablecer valores estándar
-            vramVal.textContent = '4.2 GB / 12 GB';
-            vramBar.style.width = '35%';
+            vramVal.textContent = '2.42 GB / 4.0 GB';
+            vramBar.style.width = '60%';
             vramBar.className = 'progress-bar purple';
 
             ramVal.textContent = '14.1 GB / 32 GB';
@@ -1052,43 +1018,33 @@ El análisis es impecable. Un error clásico en sistemas embebidos es usar semá
     const mRevenue = document.getElementById('m-revenue');
 
     const channelNames = [
-        "TikTok",
-        "TikTok + YouTube Shorts",
-        "TikTok + YouTube + Instagram Reels",
-        "TikTok + YouTube + Instagram + Twitter"
+        "Económica ($1.50 / 1M tokens)",
+        "Estándar ($3 / 1M tokens)",
+        "Pro ($5 / 1M tokens)",
+        "Opus / Heavy ($15 / 1M tokens)"
     ];
+    const apiRatesPerMillion = [1.5, 3.0, 5.0, 15.0];
 
     const calculateMonetizationProjections = () => {
-        const v = parseInt(rangeVideos.value);
-        const l = parseInt(rangeLanguages.value);
-        const c = parseInt(rangeChannels.value);
+        const docsPerDay = parseInt(rangeVideos.value);
+        const webPerDay = parseInt(rangeLanguages.value);
+        const tierIdx = Math.max(0, Math.min(3, parseInt(rangeChannels.value) - 1));
 
-        // Videos published / year = videos/day * 365 * languages
-        const totalVideosYear = v * 365 * l;
-        
-        // Social assets = videos published * 2 (Threads, Linkedin, Insta carousels)
-        const socialAssets = totalVideosYear * 2;
-        
-        // Estimated views = totalVideosYear * channels * average views per video (conservatively 2,000 views)
-        const estViews = totalVideosYear * c * 2000;
-        
-        // Revenue CPA = Views * (1.2% CTR) * (Average Conversion payout of $2.50 USD) / 1000 views = views * 0.00003
-        // Simplified: views * $0.002 CPM/CPA conversion rate
-        const estRevenue = estViews * 0.002;
+        const docsMonth = docsPerDay * 30;
+        const webMonth = webPerDay * 30;
+        const savedTokensMonth = (docsMonth * 30000) + (webMonth * 20000);
+        const savedUsd = (savedTokensMonth / 1000000) * apiRatesPerMillion[tierIdx];
 
-        // Animate counter values
-        animateCounter(mPubVideos, totalVideosYear);
-        animateCounter(mSocialAssets, socialAssets);
-        
-        // Format view counter
-        if (estViews >= 1000000) {
-            mViews.textContent = `${(estViews / 1000000).toFixed(1)}M`;
+        animateCounter(mPubVideos, docsMonth);
+        animateCounter(mSocialAssets, webMonth);
+
+        if (savedTokensMonth >= 1000000) {
+            mViews.textContent = `${(savedTokensMonth / 1000000).toFixed(1)}M`;
         } else {
-            mViews.textContent = estViews.toLocaleString();
+            mViews.textContent = `${Math.round(savedTokensMonth / 1000)}k`;
         }
 
-        // Format revenue
-        mRevenue.textContent = `$${Math.round(estRevenue).toLocaleString()} USD`;
+        mRevenue.textContent = `$${Math.round(savedUsd).toLocaleString()} USD`;
     };
 
     const animateCounter = (element, targetValue) => {
@@ -1293,26 +1249,21 @@ LEMONADE_TTS_MODEL=kokoro-v1`;
     const showcaseData = {
         'video-prompt': `
             <div class="showcase-block">
-                <div class="terminal-line"><span class="terminal-prompt">gravity:~$</span> gravity video crear "Cyborg cyberpunk caminando bajo la lluvia de neón de Tokio" --duration 5s</div>
-                <div class="terminal-line system-msg">[PIPELINE] Inicializando generador de video con consistencia visual inter-escena...</div>
-                <div class="terminal-line system-msg">[COMPARE] ComfyUI LTX-Video Pipeline: Cargando modelos en GPU (Ryzen 780M DirectML)...</div>
-                <div class="terminal-line success-msg">[COMPARE] Modelo cargado: ltx-video-2b-v0.9.5.safetensors (2.6 GB VRAM) - Latencia: 15ms</div>
-                <div class="terminal-line system-msg">[COMPARE] Muestreo: 0% [                    ] 0/20 pasos...</div>
-                <div class="terminal-line highlight">[COMPARE] Muestreo completado con éxito. Imagen inicial animada mediante Pillow...</div>
-                <div class="terminal-line system-msg">[FFMPEG] Decompilando WebP animado en frames de imagen png temporales...</div>
-                <div class="terminal-line system-msg">[FFMPEG] Renderizando video final MP4 con codec h264_amf...</div>
-                <div class="terminal-line success-msg">[SUCCESS] Video generado con éxito en f:\\Gravity_AI_bridge\\_videos\\scene_00_anim.mp4</div>
+                <div class="terminal-line"><span class="terminal-prompt">gravity:~$</span> gravity_summarize_files(paths=["cliente.pdf"], question="Extrae RUC y dirección.")</div>
+                <div class="terminal-line system-msg">[DOC-AUDITOR] Extrayendo texto limpio por páginas vía PyMuPDF (sin streams binarios)...</div>
+                <div class="terminal-line warning-msg">[PAGE 1] &lt; 50 chars -&gt; marcada en image_only_pages: [1] (PÁGINA EN IMAGEN / SIN TEXTO EXTRAÍBLE)</div>
+                <div class="terminal-line system-msg">[LEMONADE] Enviando digest limpio + regla anti-alucinación [NO CONSTA EN EL DOCUMENTO]...</div>
+                <div class="terminal-line success-msg">[SUMMARY] RUC y dirección extraídos literalmente de la página 2 (0 alucinaciones).</div>
+                <div class="terminal-line highlight">[METRICS] raw_chars limpio | enable_thinking=False | tokens_saved_est calculado</div>
             </div>
         `,
         'obs-prompt': `
             <div class="showcase-block">
-                <div class="terminal-line"><span class="terminal-prompt">gravity:~$</span> gravity spark inject "Alertas de Twitch holográficas --color neon"</div>
-                <div class="terminal-line system-msg">[SPARK] Conectando a OBS Studio vía WebSockets v5 (puerto 4455)...</div>
-                <div class="terminal-line success-msg">[SPARK] Conexión establecida. Escena activa: "Live Coding Screen".</div>
-                <div class="terminal-line system-msg">[SPARK] Generando código CSS/HTML interactivo mediante LLM local...</div>
-                <div class="terminal-line highlight">[SPARK] Estructura generada: &lt;div class="hologram-alert"&gt; [0.2 KB CSS inline]</div>
-                <div class="terminal-line system-msg">[SPARK] Inyectando overlay en Browser Source de OBS en caliente...</div>
-                <div class="terminal-line success-msg">[SUCCESS] Alerta holográfica inyectada y renderizada con éxito en OBS Studio sin recarga.</div>
+                <div class="terminal-line"><span class="terminal-prompt">gravity:~$</span> gravity_audit_document(path="propuesta.docx", required_terms=["R.M. N° 172-2016-VIVIENDA"])</div>
+                <div class="terminal-line system-msg">[DOC-AUDITOR] Detectado formato .docx -&gt; inspect_docx_metadata_and_text()...</div>
+                <div class="terminal-line system-msg">[PARSE] Extrayendo párrafos, tablas, encabezados/pies y core_properties...</div>
+                <div class="terminal-line highlight">[METADATA] author="Vega y Sánchez Consultores S.A.C." verificado</div>
+                <div class="terminal-line success-msg">[PASSED] is_docx=true | violation_count=0 | required_missing_count=0</div>
             </div>
         `,
         'wow-prompt': `
@@ -1375,7 +1326,7 @@ LEMONADE_TTS_MODEL=kokoro-v1`;
         { text: '[INFO] APScheduler: Cron job persistence verified in SQLite', type: 'log-info' },
         { text: '[CRITICAL] HITL: Intercepted "git push origin main --force" command - enqueued', type: 'log-error' },
         { text: '[INFO] Active Session Manager: Cache index synced with _cache.sqlite', type: 'log-system' },
-        { text: '[SUCCESS] Revenue module: CPA links injected dynamically in scene metadata', type: 'log-success' }
+        { text: '[SUCCESS] MCP Offload: PDF/DOCX resumido localmente en Lemonade a costo $0.00', type: 'log-success' }
     ];
 
     const generateLiveLog = () => {
