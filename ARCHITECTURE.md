@@ -54,7 +54,7 @@ F:\Gravity_AI_bridge\
 │   ├── config.py             # Workspaces aislados, perfiles de modelo, custom_models, .env, rg y ffmpeg
 │   ├── lemonade_client.py    # Cliente async/sync LLM + Visión + Stats + Pull + Embeddings + Whisper + Kokoro
 │   ├── model_router.py       # Lemonade local (con fallback visual automático) + LiteLLM cloud
-│   ├── doc_auditor.py        # Auditoría determinista PDF/texto (páginas, A4, términos, regex) + Visión página/página
+│   ├── doc_auditor.py        # Auditoría determinista PDF/DOCX/texto (páginas, A4, tablas/metadatos, regex) + Visión página/página
 │   ├── model_foundry.py      # Curación/sanitización de datasets + corpus imatrix + gestión GGUF propios
 │   ├── file_history.py       # Snapshots SQLite + Unified Diff + Undo
 │   ├── hitl.py               # Aprobación asíncrona con asyncio.Event y cancelación
@@ -81,4 +81,25 @@ F:\Gravity_AI_bridge\
 ├── frontend/                 # Código fuente React 19 + TypeScript + Tailwind v4
 ├── web/                      # Build estático compilado servido en :7860
 └── tests/                    # Suite pytest automatizada
+
+---
+
+## 4. Referencia Rápida de API, MCP y Skills
+
+### Endpoints FastAPI (`server/app.py`, `http://127.0.0.1:7860`)
+- **Salud y Workspaces:** `/api/health`, `/api/workspaces`, `/api/workspaces/activate`, `/api/workspace/tree`, `/api/workspace/file`, `/api/generated/{filename}`
+- **Agente, HITL e Historial:** `/api/agent/stream` (SSE), `/api/agent/cancel/{run_id}`, `/api/sessions/*`, `/api/hitl/pending`, `/api/hitl/{req_id}/decide`, `/api/history`, `/api/history/{snapshot_id}/undo`
+- **Memoria y Skills:** `/api/memory`, `/api/memory/search`, `/api/memory/md`, `/api/skills`
+- **Lemonade, Foundry y Audio:** `/api/lemonade/status|stats|pull|load|unload`, `/api/foundry/status`, `/api/foundry/export-dataset`, `/api/audio/transcriptions`, `/api/audio/speech`
+- **Plugins, Cron y Gateway:** `/api/engines/*`, `/api/plugins/*`, `/api/jobs/*`, `/api/gateway/status|test`
+
+### 23 Herramientas MCP (`mcp_server.py`)
+- **Offload y Búsqueda Local:** `lemonade_health`, `gravity_local_ask`, `gravity_summarize_files` (extracción limpia PDF/DOCX, `image_only_pages`, regla `[NO CONSTA EN EL DOCUMENTO]`), `gravity_delegate_task`, `gravity_web_research`
+- **Auditoría y Visión:** `gravity_audit_document` (PDF, DOCX y texto), `gravity_inspect_image`, `gravity_inspect_pdf`
+- **Workspace IDE y Memoria:** `workspace_search_memory`, `workspace_save_memory`, `workspace_list_skills`, `workspace_list_dir`, `workspace_read_file`, `workspace_search_code`, `workspace_write_file`, `workspace_edit_file`, `workspace_undo_change`, `workspace_run_command`
+- **Foundry y Plugins:** `gravity_foundry_status`, `gravity_foundry_export_dataset`, `gravity_list_plugins`, `gravity_toggle_plugin`, `gravity_plugin_call`
+
+### Inventario Real de Skills
+- **`skills/`:** `code-refactor`, `ecosystem-ops`, `estudio-visual-video`, `investigacion-web`, `periodismo-portal`, `subagentes-workflows`
+- **`.agents/skills/`:** `geopolitical_investigator`, `gravity-offload`, `journalist_writer`
 ```
