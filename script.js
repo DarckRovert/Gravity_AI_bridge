@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GRAVITY AI BRIDGE V30.4 MYTHOS - Interactive Scripts
+   GRAVITY AI - Interactive Scripts (Lemonade Vulkan + Modular Kernel)
    Particle Canvas, Command Line Simulator, Multi-Agent Arena, Watchdog, HITL
    ========================================================================== */
 
@@ -263,13 +263,13 @@ document.addEventListener('DOMContentLoaded', () => {
             } else if (cleanCmd === 'gravity status') {
                 writeToTerminal([
                     { text: '[SYSTEM STATUS] Running Diagnostic on LocalHost...', type: 'system-msg' },
-                    { text: '  Host CPU: AMD Ryzen 7 8700G (iGPU 8GB VRAM allocated) - OK', type: 'success-msg' },
-                    { text: '  Ollama Provider: localhost:11434 - CONNECTED', type: 'success-msg' },
-                    { text: '  LM Studio Provider: localhost:1234 - CONNECTED', type: 'success-msg' },
-                    { text: '  RAG Vector Index: 147 documents - READY', type: 'success-msg' },
-                    { text: '  Active Models: [deepseek-r1:8b (ollama), llama-3.1-8b (lm_studio)]', type: 'highlight' },
-                    { text: '  Watchdog state: UNLOCKED | VRAM: 35.2% | Temperature: 58C', type: 'success-msg' },
-                    { text: '  Latency Bridge (Internal SSE Pipe): 1.4ms (Microseconds standard)', type: 'success-msg' }
+                    { text: '  Host CPU/iGPU: AMD Ryzen 7 8700G + Radeon 780M Vulkan (4 GB VRAM / 32 GB RAM) - OK', type: 'success-msg' },
+                    { text: '  Lemonade Server: http://127.0.0.1:13305 - CONNECTED', type: 'success-msg' },
+                    { text: '  FastAPI + SPA: http://127.0.0.1:7860 - ONLINE', type: 'success-msg' },
+                    { text: '  Memory Index: SQLite FTS5 + nomic-embed-text-v2-moe-GGUF - READY', type: 'success-msg' },
+                    { text: '  Active Models: [Gravity-Custom-4B-v1-IQ4_XS (enable_thinking=False), Gemma-4-E4B-it-GGUF (Vision)]', type: 'highlight' },
+                    { text: '  Benchmarks: 5/5 tool-calling | 3/3 rules | 5/5 grounded | 21.3 tok/s', type: 'success-msg' },
+                    { text: '  Latency TTFT (Lemonade Vulkan): 0.24s', type: 'success-msg' }
                 ]);
             } else if (cleanCmd === 'gravity spawn' || cleanCmd.startsWith('gravity spawn')) {
                 writeToTerminal([
@@ -284,9 +284,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 writeToTerminal([
                     { text: '[MULTIPLE-AGENT] Initializing parallel voting consensus debate...', type: 'system-msg' },
                     { text: '  Prompt: "diseñar cola paralela"', type: 'system-msg' },
-                    { text: '  Consensus Agents: DeepSeek-R1 (Reasoner), Llama-3.1 (Coder), Mistral (Auditor)', type: 'highlight' },
-                    { text: '  [Agent-1 DeepSeek-R1] Generating reasoning path...', type: 'system-msg' },
-                    { text: '  [Reasoning Stripper] Filtering <think> tokens in hot pipeline...', type: 'warning-msg' },
+                    { text: '  Consensus Agents: Gravity-Custom-4B-v1 (Coder), Gemma-4-E4B (Reasoner/Vision), DocAuditor (PDF/Rules)', type: 'highlight' },
+                    { text: '  [Agent-1 Gemma-4-E4B] Generating reasoning path...', type: 'system-msg' },
+                    { text: '  [enable_thinking=False] Direct content mode active for gravity-custom...', type: 'warning-msg' },
                     { text: '  [Agent-2 Coder] Evaluating algorithmic efficiency... (No loops found)', type: 'system-msg' },
                     { text: '  [Agent-3 Auditor] Security Audit: Thread-safe lock parameters validated.', type: 'success-msg' },
                     { text: '  Debate Consensus: 100% agreement. Emitting finalized response.', type: 'success-msg' }
@@ -303,8 +303,8 @@ document.addEventListener('DOMContentLoaded', () => {
             } else if (cleanCmd === 'gravity deploy') {
                 writeToTerminal([
                     { text: '[DEPLOY PIPELINE] Initializing packaging daemon...', type: 'system-msg' },
-                    { text: '  Scanning: f:\\Gravity_AI_bridge\\frontend\\dist... Found 26 modules.', type: 'system-msg' },
-                    { text: '  Verifying bundle integrity... hash matched [V30.4-MYTHOS]', type: 'success-msg' },
+                    { text: '  Scanning: f:\\Gravity_AI_bridge\\frontend\\src -> ../web/', type: 'system-msg' },
+                    { text: '  Verifying SPA bundle & pytest suite... 25 passed', type: 'success-msg' },
                     { text: '  Invoking Netlify API deployment bridge...', type: 'system-msg' },
                     { text: '  [Netlify] Uploading static assets stream... 100%', type: 'success-msg' },
                     { text: '  [Netlify] Assigning dynamic subdomain... gravity-bridge.netlify.app', type: 'highlight' },
@@ -324,7 +324,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 writeToTerminal([
                     { text: '[SUBAGENTS] Scanning declarative roles (.agents/agents/*.md)...', type: 'system-msg' },
                     { text: '  Discovered: backend_specialist, frontend_specialist, qa_tester, build, plan', type: 'highlight' },
-                    { text: '  Protocol: Shared Contract Protocol V30.3 (Zero-Collision File Ownership)', type: 'system-msg' },
+                    { text: '  Protocol: Shared Contract Protocol (Zero-Collision File Ownership)', type: 'system-msg' },
                     { text: '  Orchestration: Parallel Async Worker Threads (TTL 3600s Auto-Prune)', type: 'success-msg' },
                     { text: '  UI State: Real-time Activity Folding connected at /v1/agents/status', type: 'success-msg' },
                     { text: '[OK] Multi-agent fan-out daemon online and ready for dispatch.', type: 'success-msg' }
@@ -678,11 +678,11 @@ El análisis es impecable. Un error clásico en sistemas embebidos es usar semá
             activeAgentTab = 'reasoner';
 
             const lines = [
-                { text: '[MULTIPLE-AGENT] Launching concurrent LLM debate instances...', type: 'system-msg' },
-                { text: '  Node 1: deepseek-r1:8b (Active Provider: Ollama local)', type: 'highlight' },
-                { text: '  Node 2: llama-3.1-8b (Active Provider: LM Studio local)', type: 'highlight' },
-                { text: '  Node 3: mistral-7b (Active Provider: Ollama local - Role: Auditor)', type: 'highlight' },
-                { text: '[STREAM] DeepSeek-R1 beginning reasoning pipeline...', type: 'system-msg' }
+                { text: '[MODEL-ROUTER] Launching Lemonade Vulkan concurrent evaluation...', type: 'system-msg' },
+                { text: '  Node 1: Gemma-4-E4B-it-GGUF (Lemonade Vision/Reasoner)', type: 'highlight' },
+                { text: '  Node 2: Gravity-Custom-4B-v1-IQ4_XS (enable_thinking=False, 5/5 tools)', type: 'highlight' },
+                { text: '  Node 3: kernel/doc_auditor.py (Deterministic PDF/Rules)', type: 'highlight' },
+                { text: '[STREAM] Gemma-4-E4B beginning reasoning pipeline...', type: 'system-msg' }
             ];
 
             let lineIdx = 0;
@@ -715,7 +715,7 @@ El análisis es impecable. Un error clásico en sistemas embebidos es usar semá
                     // Instantly hide the think block and log warning
                     const warnDiv = document.createElement('div');
                     warnDiv.className = 'terminal-line warning-msg';
-                    warnDiv.textContent = '[Reasoning Stripper] Intercepted DeepSeek-R1 thinking tokens. Blocking stream to UI...';
+                    warnDiv.textContent = '[Reasoning Stripper] Intercepted Gemma-4-E4B thinking tokens. Blocking stream to UI...';
                     arenaStream.appendChild(warnDiv);
                     
                     const textWithoutThink = responseText.replace(/<think>[\s\S]*?<\/think>\n?/g, '');
@@ -868,7 +868,7 @@ El análisis es impecable. Un error clásico en sistemas embebidos es usar semá
 
             addWatchdogLog('WARNING: VRAM consumption exceeded critical threshold (94.1% > 85.0%).');
             addWatchdogLog('WATCHDOG ACTION: Allocating lock state: LOCKED.');
-            addWatchdogLog('WATCHDOG ACTION: Ollama API requests enqueued to prevent OOM crash.');
+            addWatchdogLog('WATCHDOG ACTION: Lemonade Vulkan requests queued to prevent OOM.');
 
             hardwareAlert.className = 'alert-box alarm';
             hardwareAlertText.innerHTML = '<strong>ALERTA CRÍTICA:</strong> VRAM saturada. Watchdog bloqueando peticiones. Activa <strong>Turbo KV</strong>.';
@@ -891,11 +891,11 @@ El análisis es impecable. Un error clásico en sistemas embebidos es usar semá
             tempBar.style.width = '62%';
             tempBar.className = 'progress-bar orange';
 
-            addWatchdogLog('USER INPUT: Turbo KV command received.');
-            addWatchdogLog('ENGINE: Injecting environment OLLAMA_KV_CACHE_TYPE=q4_0.');
-            addWatchdogLog('ENGINE: Injecting environment OLLAMA_FLASH_ATTENTION=1.');
-            addWatchdogLog('OLLAMA: Compressing context cache keys 4x... Done.');
-            addWatchdogLog('WATCHDOG SUCCESS: GPU memory cleared by 6.5 GB. Lock status: UNLOCKED.');
+            addWatchdogLog('USER INPUT: KV-Cache optimization & IQ4_XS routing active.');
+            addWatchdogLog('ENGINE: Loading Gravity-Custom-4B-v1-IQ4_XS (2.42 GB VRAM).');
+            addWatchdogLog('ENGINE: Setting chat_template_kwargs.enable_thinking = false.');
+            addWatchdogLog('LEMONADE: Immutable system prompt KV-cache warmed... Done.');
+            addWatchdogLog('WATCHDOG SUCCESS: VRAM stabilized within 4.0 GB dedicated Radeon 780M.');
 
             hardwareAlert.className = 'alert-box';
             hardwareAlertText.innerHTML = '<strong>SISTEMA OPTIMIZADO:</strong> Turbo KV activo. Cache comprimido 4x. Inferencia local veloz.';
@@ -1139,21 +1139,13 @@ El análisis es impecable. Un error clásico en sistemas embebidos es usar semá
     const copyYamlBtn = document.getElementById('copy-yaml-btn');
     if (copyYamlBtn) {
         copyYamlBtn.addEventListener('click', () => {
-            const yamlText = `server:
-  port: 7860
-  host: "127.0.0.1"
-
-agent_routing:
-  auditor:
-    provider: ollama
-    model: "deepseek-r1:8b"
-  planner:
-    provider: lm_studio
-    model: "llama-3.1-8b"
-
-watchdog:
-  vram_threshold_pct: 85.0
-  turbo_kv_enabled: true`;
+            const yamlText = `LEMONADE_URL=http://127.0.0.1:13305
+LEMONADE_DEFAULT_MODEL=Gravity-Custom-4B-v1-IQ4_XS
+LEMONADE_FAST_MODEL=Gravity-Custom-4B-v1-IQ4_XS
+LEMONADE_VISION_MODEL=Gemma-4-E4B-it-GGUF
+LEMONADE_EMBED_MODEL=nomic-embed-text-v2-moe-GGUF
+LEMONADE_STT_MODEL=Whisper-Large-v3-Turbo
+LEMONADE_TTS_MODEL=kokoro-v1`;
 
             navigator.clipboard.writeText(yamlText).then(() => {
                 copyYamlBtn.textContent = '¡Copiado!';
@@ -1325,26 +1317,25 @@ watchdog:
         `,
         'wow-prompt': `
             <div class="showcase-block">
-                <div class="terminal-line"><span class="terminal-prompt">gravity:~$</span> gravity db backup --compress --optimize</div>
-                <div class="terminal-line system-msg">[DATABASE] Inicializando auditoría de bases de datos locales (MySQL MangosD WoW)...</div>
-                <div class="terminal-line system-msg">[WATCHDOG] Deteniendo hilos de escritura temporal y pre-flushing tablas InnoDB...</div>
-                <div class="terminal-line success-msg">[DATABASE] Verificación de integridad completada: 0 tablas corruptas encontradas.</div>
-                <div class="terminal-line system-msg">[BACKUP] Ejecutando mysqldump atómico para base de datos: characters...</div>
-                <div class="terminal-line highlight">[COMPRESS] Comprimiendo archivo SQL con gzip a alta densidad...</div>
-                <div class="terminal-line success-msg">[SUCCESS] Respaldo creado: character_db_backup_20260522.sql.gz (1.42 MB) - Estado: SECURE</div>
+                <div class="terminal-line"><span class="terminal-prompt">gravity:~$</span> .\\.venv\\Scripts\\python.exe foundry\\benchmark_model.py --model Gravity-Custom-4B-v1-IQ4_XS</div>
+                <div class="terminal-line system-msg">[FOUNDRY] Conectando a Lemonade Server (http://127.0.0.1:13305, llamacpp:vulkan)...</div>
+                <div class="terminal-line system-msg">[ROUTER] Aplicando chat_template_kwargs: {"enable_thinking": false}...</div>
+                <div class="terminal-line success-msg">[TOOLS] tool_calling_accuracy: 5/5 PASSED (edit_file, search_code, read_file, run_terminal)</div>
+                <div class="terminal-line success-msg">[RULES] rule_accuracy: 3/3 PASSED | grounded_field_check: 5/5 PASSED</div>
+                <div class="terminal-line highlight">[PERF] tokens_per_second: 19.37 tok/s | TTFT: 0.245s | avg_latency: 3.23s</div>
+                <div class="terminal-line success-msg">[SUCCESS] Reporte guardado en data/foundry_datasets/benchmarks/</div>
             </div>
         `,
         'devops-prompt': `
             <div class="showcase-block">
-                <div class="terminal-line"><span class="terminal-prompt">gravity:~$</span> gravity refactor core/session_manager.py</div>
-                <div class="terminal-line system-msg">[DEVOPS] Inicializando refactorización de código asíncrona local...</div>
-                <div class="terminal-line system-msg">[RAG] Escaneando árbol de dependencias internas mediante Vector Index (RAGIndexer)...</div>
-                <div class="terminal-line success-msg">[RAG] Contexto RAG inyectado: 4 fragmentos del session_manager encontrados.</div>
-                <div class="terminal-line system-msg">[LLM] Solicitando sugerencia lógica a DeepSeek-R1 (14B)...</div>
-                <div class="terminal-line warning-msg">[HITL] COMANDO DE ALTA SEGURIDAD DETECTADO: Sobrescribir archivo del sistema.</div>
-                <div class="terminal-line warning-msg">[HITL] Interceptado en cola thread-safe. Esperando visto bueno en el Dashboard React...</div>
-                <div class="terminal-line highlight">[HITL] Programador aprobó y firmó la solicitud. Continuando...</div>
-                <div class="terminal-line success-msg">[SUCCESS] Refactorización aplicada con éxito. 12 líneas corregidas en session_manager.py</div>
+                <div class="terminal-line"><span class="terminal-prompt">gravity:~$</span> gravity refactor kernel/agent.py</div>
+                <div class="terminal-line system-msg">[DEVOPS] Inicializando GravityAgent (Plan/Build/Auto + AGENTS.md)...</div>
+                <div class="terminal-line system-msg">[MEMORY] Consultando índice híbrido SQLite FTS5 + nomic-embed-text-v2-moe...</div>
+                <div class="terminal-line success-msg">[MEMORY] Contexto recuperado con similitud coseno 0.7744.</div>
+                <div class="terminal-line system-msg">[LLM] Generando diff quirúrgico con Gravity-Custom-4B-v1-IQ4_XS...</div>
+                <div class="terminal-line warning-msg">[HITL] MODO BUILD: Esperando confirmación interactiva asyncio.Event...</div>
+                <div class="terminal-line highlight">[HITL] Aprobado en React IDE (Unified Diff Preview + snapshot SQLite guardado).</div>
+                <div class="terminal-line success-msg">[SUCCESS] Edición aplicada. Undo en 1 clic disponible en kernel/file_history.py</div>
             </div>
         `
     };
@@ -1373,15 +1364,15 @@ watchdog:
     let logsTimer = null;
 
     const logPool = [
-        { text: '[INFO] Watchdog checking CPU thermal hotspot: 58C - Lock state: UNLOCKED', type: 'log-system' },
-        { text: '[SUCCESS] DirectML offloaded FasterLivePortrait inference: 32 FPS (Radeon 780M)', type: 'log-success' },
-        { text: '[DEBUG] Ollama KV Cache type compression invoked (q4_0 active)', type: 'log-info' },
-        { text: '[WARNING] Key manager DPAPI: Session validation warning - rotated', type: 'log-warning' },
-        { text: '[INFO] RAG Vector Index: Background index scan completed. 147 docs verified.', type: 'log-system' },
-        { text: '[SUCCESS] Video engine task queue: Job 184 completed in 12.5s (scene_00_anim.mp4)', type: 'log-success' },
-        { text: '[INFO] OBS Spark Engine WebSockets v5 status: CONNECTED (port 4455)', type: 'log-info' },
-        { text: '[DEBUG] Hardware telemetry: UMA Framebuffer allocating 4.1 GB active VRAM', type: 'log-system' },
-        { text: '[WARNING] MySQL server: CPU thread pool near 85% threshold - thread balanced', type: 'log-warning' },
+        { text: '[INFO] Lemonade Vulkan telemetry: 58C - Gravity-Custom-4B-v1-IQ4_XS (2.42 GB VRAM)', type: 'log-system' },
+        { text: '[SUCCESS] ModelRouter: Vision fallback -> Gemma-4-E4B-it-GGUF (19.4 tok/s)', type: 'log-success' },
+        { text: '[DEBUG] chat_template_kwargs: {"enable_thinking": false} applied for gravity-custom', type: 'log-info' },
+        { text: '[WARNING] HITL: Mode Build awaiting asyncio.Event decision for edit_file', type: 'log-warning' },
+        { text: '[INFO] Hybrid Memory: FTS5 + nomic-embed-text-v2-moe cosine search ready', type: 'log-system' },
+        { text: '[SUCCESS] DocAuditor: PDF audit_document + inspect_pdf completed (0 hallucinations)', type: 'log-success' },
+        { text: '[INFO] FastMCP Plugin OBS WebSocket v5: CONNECTED (0 RAM when idle)', type: 'log-info' },
+        { text: '[DEBUG] FileHistory: SQLite snapshot saved before surgical edit', type: 'log-system' },
+        { text: '[INFO] APScheduler: Cron job persistence verified in SQLite', type: 'log-info' },
         { text: '[CRITICAL] HITL: Intercepted "git push origin main --force" command - enqueued', type: 'log-error' },
         { text: '[INFO] Active Session Manager: Cache index synced with _cache.sqlite', type: 'log-system' },
         { text: '[SUCCESS] Revenue module: CPA links injected dynamically in scene metadata', type: 'log-success' }
