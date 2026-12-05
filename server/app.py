@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import asyncio
 import json
+import os
+import time
 import uuid
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -20,7 +22,9 @@ from kernel.config import APP_ROOT, CUSTOM_MODELS_DIR, DATA_DIR, settings, works
 from kernel.doc_auditor import audit_document_rules
 from kernel.file_history import FileHistoryManager
 from kernel.gateway import gateway
+from kernel.guardrails import sanitize_and_verify_response
 from kernel.hitl import hitl_manager
+from foundry.sync_legal_peru import build_grounding_context
 from kernel.lemonade_client import lemonade_client
 from kernel.mcp_hub import mcp_hub
 from kernel.memory import WorkspaceMemory
@@ -652,6 +656,99 @@ async def gateway_test(req: GatewayTestReq):
             raise HTTPException(status_code=400, detail="chat_id requerido para Telegram")
         return await gateway.send_telegram(req.chat_id, req.message)
     raise HTTPException(status_code=400, detail="Canal no soportado")
+
+
+# ── OpenAI-Compatible Local Host (/v1) ────────────────────────────────────────
+
+
+class OpenAIChatReq(BaseModel):
+    model: str = "gravity-enterprise"
+    messages: List[Dict[str, Any]]
+    temperature: float = 0.2
+    max_tokens: int = 1024
+    stream: bool = False
+
+
+def _check_gateway_api_key(request: Request) -> None:
+    expected = os.environ.get("GRAVITY_API_KEY", "").strip()
+    if not expected:
+        return
+    auth = request.headers.get("Authorization", "")
+    if auth != f"Bearer {expected}":
+        raise HTTPException(status_code=401, detail="Invalid or missing Gravity API key")
+
+
+@app.get("/v1/models")
+async def openai_list_models(request: Request):
+    _check_gateway_api_key(request)
+    models_data = [{"id": "gravity-enterprise", "object": "model", "owned_by": "gravity-ai"}]
+    try:
+        listed = await lemonade_client.list_models()
+        for m in listed:
+            mid = m.get("id")
+            if mid and mid != "gravity-enterprise":
+                models_data.append({"id": mid, "object": "model", "owned_by": "lemonade-local"})
+    except Exception:
+        pass
+    return {"object": "list", "data": models_data}
+
+
+@app.post("/v1/chat/completions")
+async def openai_chat_completions(req: OpenAIChatReq, request: Request):
+    _check_gateway_api_key(request)
+    target_model = settings.default_model if req.model in ("gravity-enterprise", "default", "") else req.model
+
+    last_user = ""
+    for msg in reversed(req.messages):
+        if msg.get("role") == "user" and isinstance(msg.get("content"), str):
+            last_user = msg["content"]
+            break
+
+    grounding = build_grounding_context(last_user)
+    enriched_messages: List[Dict[str, Any]] = []
+    has_system = any(m.get("role") == "system" for m in req.messages)
+    if has_system:
+        injected = False
+        for m in req.messages:
+            if not injected and m.get("role") == "system":
+                enriched_messages.append({"role": "system", "content": f"{m.get('content', '')}\n\n{grounding}".strip()})
+                injected = True
+            else:
+                enriched_messages.append(m)
+    else:
+        enriched_messages.append({"role": "system", "content": grounding})
+        enriched_messages.extend(req.messages)
+
+    disable_think = False if "gravity-custom" in target_model.lower() else None
+    temp = min(float(req.temperature), 0.25)
+    raw_res = await lemonade_client.chat_complete(
+        messages=enriched_messages,
+        model=target_model,
+        temperature=temp,
+        max_tokens=req.max_tokens,
+        enable_thinking=disable_think,
+    )
+
+    choices = raw_res.get("choices") or [{}]
+    first_msg = (choices[0].get("message") or {}) if choices else {}
+    raw_content = first_msg.get("content") or ""
+    checked = sanitize_and_verify_response(raw_content)
+
+    return {
+        "id": raw_res.get("id") or f"chatcmpl-{uuid.uuid4().hex[:12]}",
+        "object": "chat.completion",
+        "created": int(time.time()),
+        "model": target_model,
+        "choices": [
+            {
+                "index": 0,
+                "message": {"role": "assistant", "content": checked["text"]},
+                "finish_reason": choices[0].get("finish_reason", "stop") if choices else "stop",
+            }
+        ],
+        "usage": raw_res.get("usage") or {},
+        "gravity_guardrail": {"modified": checked["modified"], "violations": checked["violations"]},
+    }
 
 
 # ── Static SPA Serving ────────────────────────────────────────────────────────

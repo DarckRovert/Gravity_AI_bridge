@@ -1,0 +1,74 @@
+[
+  {
+    "id": "identidad_vega_sanchez",
+    "rama": "Identidad Corporativa",
+    "titulo": "Vega y Sánchez Consultores S.A.C. — Identidad Canónica",
+    "normas": ["firm_profile.json"],
+    "vigencia": "2026",
+    "keywords": ["vega", "sanchez", "sánchez", "ruc", "correo", "telefono", "teléfono", "gerente", "empresa", "web"],
+    "resumen": "Razón social: Vega y Sánchez Consultores S.A.C. | RUC: 20536779320 | Gerente General: Germán Vega Guanilo (sin prefijo Ing.) | Tel/WhatsApp B2B: +51 997 754 542 | Web: https://vegaysanchez.com | Correos verificados: gvega@vegaysanchez.com y sistemas@vegaysanchez.com. Dirección física y matrículas privadas REPEV/CIP/CPC residen únicamente en firm_profile.json."
+  },
+  {
+    "id": "vs_infraguard_invariants",
+    "rama": "Seguridad Operativa",
+    "titulo": "VS_InfraGuard Enterprise — Invariantes de Campo y Sede",
+    "normas": ["VS_InfraGuard AGENTS.md"],
+    "vigencia": "2026",
+    "keywords": ["infraguard", "bitlocker", "vysvault", "kernel", "sede", "campo", "hub", "zebra", "planta", "almacen", "almacén"],
+    "resumen": "Roles: --role sede (Hub localhost:8765, Fleet Collector :8770) y --role campo (laptops en Almacén). Prohibido BitLocker (cifrado exclusivo en .vysvault/.vyskey), prohibido drivers kernel (Npcap/WinDivert) y memory touch. Usar 'computadoras portátiles / laptops' y 'Almacén' (nunca 'Terminales Zebra', 'Planta' ni 'Pericial' en inventarios)."
+  },
+  {
+    "id": "tasaciones_rnt",
+    "rama": "Tasaciones (MVCS / SBS)",
+    "titulo": "Reglamento Nacional de Tasaciones (RNT) y Modelo Dorado",
+    "normas": ["R.M. N° 172-2016-VIVIENDA", "R.M. N° 424-2017-VIVIENDA", "R.M. N° 124-2020-VIVIENDA", "R.M. N° 186-2021-VIVIENDA", "Res. SBS N° 03225-2021"],
+    "vigencia": "Vigente 2026",
+    "keywords": ["tasacion", "tasación", "valuacion", "valuación", "rnt", "vivienda", "sbs", "repev", "predio", "maquinaria", "modelo dorado", "art 129"],
+    "resumen": "RNT vigente: R.M. N° 172-2016-VIVIENDA y modificatorias (424-2017, 124-2020 inspección virtual y perjuicio económico D.Leg. 1192/1330, 186-2021) + Res. SBS N° 03225-2021. Predios urbanos: Título II (Arts. 4°-37°, Art. 24°, Art. 30°, Art. 34.2). Maquinaria/vehículos: Título V Cap. I (Arts. 114°-125°, Art. 137°). Prohibido citar a clientes: Título IV, Art. 129°, D.S. N° 008-2021-VIVIENDA."
+  },
+  {
+    "id": "bienes_estatales_dga_raee",
+    "rama": "Bienes Estatales y RAEE (DGA – MEF)",
+    "titulo": "Directivas DGA-MEF de Bienes Muebles, Almacenamiento y RAEE",
+    "normas": ["Directiva N° 0006-2021-EF/54.01", "R.D. N° 0004-2026-EF/54.01", "R.D. N° 0033-2026-EF/54.01", "Directiva N° 0004-2021-EF/54.01", "Directiva N° 008-2025-EF/54.01", "R.D. N° 0031-2025-EF/54.01"],
+    "vigencia": "Actualizado 2025-2026",
+    "keywords": ["dga", "mef", "raee", "sinabip", "bienes muebles", "patrimonial", "inventario", "estado", "directiva", "54.01"],
+    "resumen": "Gestión patrimonial estatal: Directiva N° 0006-2021-EF/54.01 modificada en 2026 por R.D. N° 0004-2026-EF/54.01 (arts. 31-36 inventario) y R.D. N° 0033-2026-EF/54.01 (Guía e Instructivo SINABIP). Almacenamiento/distribución: Directiva N° 0004-2021-EF/54.01. Baja y manejo RAEE: Directiva N° 008-2025-EF/54.01 (R.D. N° 0031-2025-EF/54.01)."
+  },
+  {
+    "id": "tributario_sunat_niif",
+    "rama": "Tributario y Contable (SUNAT / NIIF)",
+    "titulo": "UIT 2026, SIRE vs. PLE y Normas Contables",
+    "normas": ["D.S. N° 301-2025-EF", "SUNAT SIRE (RVIE/RCE)", "SUNAT PLE 5.2 (Formato 13.1)", "NIC 16", "NIC 2"],
+    "vigencia": "2026",
+    "keywords": ["uit", "sunat", "sire", "ple", "13.1", "rvie", "rce", "nic 16", "nic 2", "tributario", "contable", "5500", "activo fijo"],
+    "resumen": "UIT 2026: S/ 5,500.00 (D.S. N° 301-2025-EF; UIT 2027 se fija por D.S. del MEF en diciembre). SIRE es obligatorio para RVIE (Ventas) y RCE (Compras). El PLE sigue vigente para los demás libros electrónicos (Diario, Mayor, Inventarios y Balances, Registro de Activos Fijos Formato 13.1 / 130100). Contabilidad: NIC 16 (Propiedad, Planta y Equipo) y NIC 2 (Inventarios)."
+  },
+  {
+    "id": "societario_lgs",
+    "rama": "Societario",
+    "titulo": "Ley General de Sociedades — Tipos Societarios",
+    "normas": ["Ley N° 26887"],
+    "vigencia": "Vigente",
+    "keywords": ["sociedad", "societario", "26887", "sac", "srl", "s. civil", "cotizacion", "cotización", "razon social"],
+    "resumen": "Ley General de Sociedades (Ley N° 26887): verificar razón social exacta en SUNAT antes de emitir cotizaciones o propuestas (incluyendo S.A.C., S.R.L., S.A., y Sociedad Civil de Responsabilidad Limitada S. Civil de R.L., Art. 296°)."
+  },
+  {
+    "id": "proteccion_datos_nda",
+    "rama": "Protección de Datos y NDA",
+    "titulo": "Ley de Protección de Datos Personales y Nuevo Reglamento",
+    "normas": ["Ley N° 29733", "D.S. N° 016-2024-JUS"],
+    "vigencia": "Vigente 2024-2026",
+    "keywords": ["datos", "privacidad", "29733", "016-2024-jus", "nda", "confidencialidad", "incidente", "oficial"],
+    "resumen": "Ley N° 29733 y su Reglamento vigente D.S. N° 016-2024-JUS: protección de datos personales, deber de confidencialidad, notificación de incidentes de seguridad y designación de Oficial de Datos Personales cuando corresponda. Prohibido exponer datos de clientes o bases privadas (sgaf_brigadas.db, .vyspack)."
+  },
+  {
+    "id": "laboral_sst_campo",
+    "rama": "Laboral y SST en Campo",
+    "titulo": "Seguridad y Salud en el Trabajo (SST) y SCTR en Brigadas",
+    "normas": ["Ley N° 29783", "D.S. N° 005-2012-TR"],
+    "vigencia": "Vigente",
+    "keywords": ["sst", "laboral", "29783", "sctr", "epp", "brigada", "seguridad", "trabajo", "almacen", "almacén"],
+    "resumen": "Ley N° 29783 (Ley de Seguridad y Salud en el Trabajo) y su Reglamento D.S. N° 005-2012-TR: cumplimiento de protocolos SST, uso de EPP y póliza SCTR vigente para brigadas de campo en almacenes e instalaciones de clientes."
+  }
+]
