@@ -265,14 +265,14 @@ document.addEventListener('DOMContentLoaded', () => {
                     { text: '  Lemonade Server: http://127.0.0.1:13305 - CONNECTED', type: 'success-msg' },
                     { text: '  FastAPI + SPA: http://127.0.0.1:7860 - ONLINE', type: 'success-msg' },
                     { text: '  Memory Index: SQLite FTS5 + nomic-embed-text-v2-moe-GGUF - READY', type: 'success-msg' },
-                    { text: '  Active Models: [Gravity-Custom-4B-v1-IQ4_XS (enable_thinking=False), Gemma-4-E4B-it-GGUF (Vision)]', type: 'highlight' },
+                    { text: '  Active Models: [Gemma-4-E4B-it-GGUF (enable_thinking=False), Gemma-4-E4B-it-GGUF (Vision)]', type: 'highlight' },
                     { text: '  Benchmarks: 5/5 tool-calling | 3/3 rules | 5/5 grounded | 19.4–21.3 tok/s', type: 'success-msg' },
                     { text: '  TTFT (Lemonade Vulkan): 0.24s', type: 'success-msg' }
                 ]);
             } else if (cleanCmd.startsWith('foundry benchmark')) {
                 writeToTerminal([
                     { text: '[FOUNDRY] Ejecutando .\\.venv\\Scripts\\python.exe foundry\\benchmark_model.py...', type: 'system-msg' },
-                    { text: '  Model: Gravity-Custom-4B-v1-IQ4_XS (2.42 GB, chat_template_kwargs.enable_thinking=false)', type: 'highlight' },
+                    { text: '  Model: Gemma-4-E4B-it-GGUF (2.42 GB, chat_template_kwargs.enable_thinking=false)', type: 'highlight' },
                     { text: '  tool_calling_accuracy: 5/5 PASSED', type: 'success-msg' },
                     { text: '  rule_accuracy: 3/3 PASSED | grounded_field_check: 5/5 PASSED', type: 'success-msg' },
                     { text: '  Throughput: 19.37 tok/s | TTFT: 0.245s | avg_latency: 3.23s', type: 'success-msg' },
@@ -651,7 +651,7 @@ El análisis es impecable. Un error clásico en sistemas embebidos es usar semá
             const lines = [
                 { text: '[MODEL-ROUTER] Launching Lemonade Vulkan concurrent evaluation...', type: 'system-msg' },
                 { text: '  Node 1: Gemma-4-E4B-it-GGUF (Lemonade Vision/Reasoner)', type: 'highlight' },
-                { text: '  Node 2: Gravity-Custom-4B-v1-IQ4_XS (enable_thinking=False, 5/5 tools)', type: 'highlight' },
+                { text: '  Node 2: Gemma-4-E4B-it-GGUF (enable_thinking=False, 5/5 tools)', type: 'highlight' },
                 { text: '  Node 3: kernel/doc_auditor.py (Deterministic PDF/Rules)', type: 'highlight' },
                 { text: '[STREAM] Gemma-4-E4B beginning reasoning pipeline...', type: 'system-msg' }
             ];
@@ -838,7 +838,7 @@ El análisis es impecable. Un error clásico en sistemas embebidos es usar semá
             tempBar.className = 'progress-bar red';
 
             addWatchdogLog('WARNING: Modelo 9B-14B excede 4.0 GB VRAM dedicada (98% -> fallback RAM compartida).');
-            addWatchdogLog('ROUTER: Sugerido enrutar a Gravity-Custom-4B-v1-IQ4_XS (2.42 GB).');
+            addWatchdogLog('ROUTER: Sugerido enrutar a Gemma-4-E4B-it-GGUF (2.42 GB).');
 
             hardwareAlert.className = 'alert-box alarm';
             hardwareAlertText.innerHTML = '<strong>ALERTA VRAM (4 GB iGPU):</strong> Un modelo 9B–14B desborda la Radeon 780M. Enruta a <strong>Gravity-Custom-4B-v1 (IQ4_XS)</strong>.';
@@ -860,12 +860,12 @@ El análisis es impecable. Un error clásico en sistemas embebidos es usar semá
             tempBar.style.width = '59%';
             tempBar.className = 'progress-bar orange';
 
-            addWatchdogLog('ROUTER: Cambiando perfil a Gravity-Custom-4B-v1-IQ4_XS (2.42 GB VRAM).');
+            addWatchdogLog('ROUTER: Cambiando perfil a Gemma-4-E4B-it-GGUF (2.42 GB VRAM).');
             addWatchdogLog('ENGINE: chat_template_kwargs.enable_thinking = false aplicado.');
             addWatchdogLog('LEMONADE: KV-cache inmutable caliente en Radeon 780M Vulkan (~20 tok/s).');
 
             hardwareAlert.className = 'alert-box';
-            hardwareAlertText.innerHTML = '<strong>ENRUTADO ÓPTIMO:</strong> <code>Gravity-Custom-4B-v1-IQ4_XS</code> cabe íntegro en 4 GB VRAM a ~19.4–21.3 tok/s.';
+            hardwareAlertText.innerHTML = '<strong>ENRUTADO ÓPTIMO:</strong> <code>Gemma-4-E4B-it-GGUF</code> cabe íntegro en 4 GB VRAM a ~19.4–21.3 tok/s.';
             
             optimizeKvBtn.disabled = true;
         });
@@ -1096,8 +1096,8 @@ El análisis es impecable. Un error clásico en sistemas embebidos es usar semá
     if (copyYamlBtn) {
         copyYamlBtn.addEventListener('click', () => {
             const yamlText = `LEMONADE_URL=http://127.0.0.1:13305
-LEMONADE_DEFAULT_MODEL=Gravity-Custom-4B-v1-IQ4_XS
-LEMONADE_FAST_MODEL=Gravity-Custom-4B-v1-IQ4_XS
+LEMONADE_DEFAULT_MODEL=Gemma-4-E4B-it-GGUF
+LEMONADE_FAST_MODEL=Gemma-4-E4B-it-GGUF
 LEMONADE_VISION_MODEL=Gemma-4-E4B-it-GGUF
 LEMONADE_EMBED_MODEL=nomic-embed-text-v2-moe-GGUF
 LEMONADE_STT_MODEL=Whisper-Large-v3-Turbo
@@ -1268,7 +1268,7 @@ LEMONADE_TTS_MODEL=kokoro-v1`;
         `,
         'wow-prompt': `
             <div class="showcase-block">
-                <div class="terminal-line"><span class="terminal-prompt">gravity:~$</span> .\\.venv\\Scripts\\python.exe foundry\\benchmark_model.py --model Gravity-Custom-4B-v1-IQ4_XS</div>
+                <div class="terminal-line"><span class="terminal-prompt">gravity:~$</span> .\\.venv\\Scripts\\python.exe foundry\\benchmark_model.py --model Gemma-4-E4B-it-GGUF</div>
                 <div class="terminal-line system-msg">[FOUNDRY] Conectando a Lemonade Server (http://127.0.0.1:13305, llamacpp:vulkan)...</div>
                 <div class="terminal-line system-msg">[ROUTER] Aplicando chat_template_kwargs: {"enable_thinking": false}...</div>
                 <div class="terminal-line success-msg">[TOOLS] tool_calling_accuracy: 5/5 PASSED (edit_file, search_code, read_file, run_terminal)</div>
@@ -1283,7 +1283,7 @@ LEMONADE_TTS_MODEL=kokoro-v1`;
                 <div class="terminal-line system-msg">[DEVOPS] Inicializando GravityAgent (Plan/Build/Auto + AGENTS.md)...</div>
                 <div class="terminal-line system-msg">[MEMORY] Consultando índice híbrido SQLite FTS5 + nomic-embed-text-v2-moe...</div>
                 <div class="terminal-line success-msg">[MEMORY] Contexto recuperado con similitud coseno 0.7744.</div>
-                <div class="terminal-line system-msg">[LLM] Generando diff quirúrgico con Gravity-Custom-4B-v1-IQ4_XS...</div>
+                <div class="terminal-line system-msg">[LLM] Generando diff quirúrgico con Gemma-4-E4B-it-GGUF...</div>
                 <div class="terminal-line warning-msg">[HITL] MODO BUILD: Esperando confirmación interactiva asyncio.Event...</div>
                 <div class="terminal-line highlight">[HITL] Aprobado en React IDE (Unified Diff Preview + snapshot SQLite guardado).</div>
                 <div class="terminal-line success-msg">[SUCCESS] Edición aplicada. Undo en 1 clic disponible en kernel/file_history.py</div>
@@ -1315,7 +1315,7 @@ LEMONADE_TTS_MODEL=kokoro-v1`;
     let logsTimer = null;
 
     const logPool = [
-        { text: '[INFO] Lemonade Vulkan telemetry: 58C - Gravity-Custom-4B-v1-IQ4_XS (2.42 GB VRAM)', type: 'log-system' },
+        { text: '[INFO] Lemonade Vulkan telemetry: 58C - Gemma-4-E4B-it-GGUF (2.42 GB VRAM)', type: 'log-system' },
         { text: '[SUCCESS] ModelRouter: Vision fallback -> Gemma-4-E4B-it-GGUF (19.4 tok/s)', type: 'log-success' },
         { text: '[DEBUG] chat_template_kwargs: {"enable_thinking": false} applied for gravity-custom', type: 'log-info' },
         { text: '[WARNING] HITL: Mode Build awaiting asyncio.Event decision for edit_file', type: 'log-warning' },
