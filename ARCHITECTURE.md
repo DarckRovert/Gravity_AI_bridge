@@ -14,7 +14,7 @@
 | **Experiencia IDE** | ~40 paneles aislados | **4 vistas integradas**: Workspace IDE (explorador + diffs + undo + chat SSE), Memory & Skills, Automations, Models & MCP |
 
 ### Pilares del Ecosistema Local
-1. **Hardware unificado AMD + Lemonade Server (`127.0.0.1:13305`)**: LLM por defecto **`Gravity-Custom-4B-v1-IQ4_XS`** (`2.42 GB`, entrenado desde `Qwen/Qwen3.5-4B` sobre Radeon 780M Vulkan `4 GB` VRAM / `32 GB` RAM con `enable_thinking=False` automático en `agent.py`/`lemonade_client.py`), Visión (`Gemma-4-E4B-it-GGUF`), Embeddings (`nomic-embed-text-v2-moe-GGUF`), Whisper STT (`Whisper-Large-v3-Turbo`) y Kokoro TTS (`kokoro-v1`).
+1. **Hardware unificado AMD + Lemonade Server (`127.0.0.1:13305`)**: LLM por defecto **`Gemma-4-E4B-it-GGUF`** (`2.42 GB`, entrenado desde `Qwen/Qwen3.5-4B` sobre Radeon 780M Vulkan `4 GB` VRAM / `32 GB` RAM con `enable_thinking=False` automático en `agent.py`/`lemonade_client.py`), Visión (`Gemma-4-E4B-it-GGUF`), Embeddings (`nomic-embed-text-v2-moe-GGUF`), Whisper STT (`Whisper-Large-v3-Turbo`) y Kokoro TTS (`kokoro-v1`).
 2. **Plugins FastMCP bajo demanda (`plugins/`)**: OBS WebSocket v5 (`obs_mcp.py`), Portal / RSS / Firecrawl / YouTube / Cloudflare R2 (`journalist_mcp.py`) y Estudio Visual / Video (`comfyui_mcp.py` para ComfyUI, Fooocus, V2V, Pollinations y FFmpeg). Consumen **0 RAM** cuando están apagados. *(Nota: `gameserver_mcp.py` permanece deshabilitado/excluido por configuración).*
 3. **Puente MCP Bidireccional (`mcp_server.py`)**: Permite a Antigravity IDE / VS Code descargar resumen AST + LLM de archivos, investigación web sintetizada, memoria híbrida y ejecución de plugins directamente a Lemonade.
 

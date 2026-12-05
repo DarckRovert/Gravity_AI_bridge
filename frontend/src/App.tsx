@@ -18,7 +18,7 @@ export default function App() {
 
   const [lemonHealthy, setLemonHealthy] = useState(false);
   const [loadedModel, setLoadedModel] = useState<string | null>(null);
-  const [selectedModel, setSelectedModel] = useState('Gravity-Custom-4B-v1-IQ4_XS');
+  const [selectedModel, setSelectedModel] = useState('Gemma-4-E4B-it-GGUF');
   const userPickedModelRef = useRef(false);
   const [models, setModels] = useState<LemonadeModel[]>([]);
 

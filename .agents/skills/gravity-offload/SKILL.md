@@ -1,6 +1,6 @@
 ---
 name: gravity-offload
-description: Cómo Antigravity debe aprovechar el servidor MCP `gravity` (`mcp_server.py`) y Lemonade Server local (`Gravity-Custom-4B-v1-IQ4_XS` con `enable_thinking=False` y `Gemma-4-E4B-it-GGUF` para visión) para ahorrar tokens cloud al resumir archivos PDF/DOCX/código, investigar en la web y auditar documentos.
+description: Cómo Antigravity debe aprovechar el servidor MCP `gravity` (`mcp_server.py`) y Lemonade Server local (`Gemma-4-E4B-it-GGUF` con `enable_thinking=False` y `Gemma-4-E4B-it-GGUF` para visión) para ahorrar tokens cloud al resumir archivos PDF/DOCX/código, investigar en la web y auditar documentos.
 ---
 
 # Skill: Offload Local con Gravity AI (`mcp:gravity`)
