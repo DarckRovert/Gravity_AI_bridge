@@ -87,6 +87,7 @@ def _run_local_cpu_training(args: argparse.Namespace, hf_model: str, quant: str,
         num_train_epochs=args.epochs,
         learning_rate=args.lr,
         bf16=True,
+        gradient_checkpointing=True,
         logging_steps=1,
         save_strategy="no",
         report_to="none",
@@ -101,6 +102,37 @@ def _run_local_cpu_training(args: argparse.Namespace, hf_model: str, quant: str,
         args=sft_cfg,
     )
     trainer.train()
+
+    dpo_path_str = getattr(args, "dpo_dataset", "") or ""
+    if dpo_path_str:
+        dpo_path = Path(dpo_path_str).resolve()
+        if dpo_path.is_file():
+            from trl import DPOConfig, DPOTrainer
+
+            print(f"[Foundry-CPU] Ejecutando etapa DPO (ref_model=None) con {dpo_path}...")
+            dpo_ds = load_dataset("json", data_files=str(dpo_path), split="train")
+            dpo_cfg = DPOConfig(
+                output_dir=str(out_dir / "dpo_checkpoints"),
+                per_device_train_batch_size=1,
+                gradient_accumulation_steps=4,
+                num_train_epochs=getattr(args, "dpo_epochs", 3),
+                learning_rate=5e-5,
+                beta=0.1,
+                bf16=True,
+                gradient_checkpointing=True,
+                logging_steps=1,
+                save_strategy="no",
+                report_to="none",
+                use_cpu=True,
+            )
+            dpo_trainer = DPOTrainer(
+                model=model,
+                ref_model=None,
+                args=dpo_cfg,
+                train_dataset=dpo_ds,
+                processing_class=tokenizer,
+            )
+            dpo_trainer.train()
 
     print(f"[Foundry-CPU] Fusionando LoRA en {merged_dir}...")
     merged = model.merge_and_unload()
@@ -231,6 +263,8 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--batch-size", type=int, default=1)
     p.add_argument("--grad-accum", type=int, default=4)
     p.add_argument("--local-cpu", action="store_true", help="Entrena localmente en CPU sin GPU CUDA/Unsloth.")
+    p.add_argument("--dpo-dataset", default="", help="Ruta opcional a dpo_train.jsonl para etapa DPO post-SFT.")
+    p.add_argument("--dpo-epochs", type=int, default=3, help="Épocas para la etapa DPO (default 3).")
     p.add_argument("--skip-imatrix", action="store_true", help="Omite el paso de calibración llama-imatrix.")
     return p
 

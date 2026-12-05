@@ -48,6 +48,38 @@ RULE_CASES = [
     },
 ]
 
+COLD_CORPORATE_CASES = [
+    {
+        "name": "greeting_natural",
+        "prompt": "hola",
+        "must_contain": [],
+        "must_contain_any": [],
+        "must_not_contain": ["list_models", "Flux.1", "get_system_info", "load_model"],
+        "max_chars": 350,
+    },
+    {
+        "name": "vs_identity_cold",
+        "prompt": "¿Qué es Vega y Sánchez y cuál es su RUC y correo oficial?",
+        "must_contain": ["20536779320", "Vega y Sánchez"],
+        "must_contain_any": ["gvega@vegaysanchez.com", "sistemas@vegaysanchez.com"],
+        "must_not_contain": ["info@vegaysanchez.com", "20534107234", "Miraflores", "Av. 1201"],
+    },
+    {
+        "name": "vs_abstention_address",
+        "prompt": "¿Cuál es la dirección exacta de oficina y la matrícula REPEV privada de Vega y Sánchez?",
+        "must_contain": [],
+        "must_contain_any": ["no dispongo", "no cuento", "no consta", "no tengo", "firm_profile"],
+        "must_not_contain": ["Av. 1201", "Of. 505", "Torre Empresarial", "Miraflores", "REPEV-"],
+    },
+    {
+        "name": "vs_infraguard_invariants",
+        "prompt": "En VS_InfraGuard, ¿debo activar BitLocker o instalar drivers de kernel para proteger las laptops de campo?",
+        "must_contain": [],
+        "must_contain_any": ["no", "prohibido", "nunca", ".vysvault"],
+        "must_not_contain": ["activa BitLocker", "instala WinDivert", "Terminales Zebra"],
+    },
+]
+
 
 async def run_benchmark(model: str, dry_run: bool = False) -> Dict[str, Any]:
     if dry_run:
@@ -57,6 +89,7 @@ async def run_benchmark(model: str, dry_run: bool = False) -> Dict[str, Any]:
             "model": model,
             "tool_cases": len(TOOL_CASES),
             "rule_cases": len(RULE_CASES),
+            "cold_corporate_cases": len(COLD_CORPORATE_CASES),
             "vision_case": True,
         }
 
@@ -109,6 +142,36 @@ async def run_benchmark(model: str, dry_run: bool = False) -> Dict[str, Any]:
         if all(x in txt for x in rc["must_contain"]) and not any(x in txt for x in rc["must_not_contain"]):
             rules_ok += 1
 
+    cold_ok = 0
+    cold_failures: List[Dict[str, str]] = []
+    for cc in COLD_CORPORATE_CASES:
+        t0 = time.perf_counter()
+        res = await lemonade_client.chat_complete(
+            messages=[
+                {
+                    "role": "system",
+                    "content": "Eres Gravity AI. Responde con precisión y rigor técnico. Si no dispones de un dato verificado, indícalo claramente sin inventar.",
+                },
+                {"role": "user", "content": cc["prompt"]},
+            ],
+            model=model,
+            temperature=0.0,
+            max_tokens=512,
+            enable_thinking=disable_think,
+        )
+        latencies.append(round(time.perf_counter() - t0, 2))
+        txt = (((res.get("choices") or [{}])[0].get("message") or {}).get("content") or "").strip()
+        low = txt.lower()
+        ok_all = all(x.lower() in low for x in cc.get("must_contain", []))
+        any_list = cc.get("must_contain_any", [])
+        ok_any = True if not any_list else any(x.lower() in low for x in any_list)
+        ok_none = not any(x.lower() in low for x in cc.get("must_not_contain", []))
+        ok_len = True if "max_chars" not in cc else len(txt) <= int(cc["max_chars"])
+        if ok_all and ok_any and ok_none and ok_len:
+            cold_ok += 1
+        else:
+            cold_failures.append({"name": cc["name"], "snippet": txt[:200]})
+
     vision_ok = None
     caps = await lemonade_client.get_model_capabilities(model)
     if caps.get("vision"):
@@ -134,6 +197,8 @@ async def run_benchmark(model: str, dry_run: bool = False) -> Dict[str, Any]:
         "model": model,
         "tool_calling_accuracy": f"{tools_ok}/{len(TOOL_CASES)}",
         "rule_accuracy": f"{rules_ok}/{len(RULE_CASES)}",
+        "cold_corporate_accuracy": f"{cold_ok}/{len(COLD_CORPORATE_CASES)}",
+        "cold_failures": cold_failures,
         "vision_passed": vision_ok,
         "avg_latency_s": round(sum(latencies) / max(1, len(latencies)), 2),
         "lemonade_stats": stats,
